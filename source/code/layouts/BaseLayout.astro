@@ -6,13 +6,14 @@ import { fade } from "astro:transitions";
 interface Props {
   title: string;
   description?: string;
+  noIndex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noIndex = false } = Astro.props;
 ---
 
 <html lang="en" class="bg-white dark:bg-[#252525] text-black dark:text-white">
-  <Head title={title} description={description} />
+  <Head title={title} description={description} noIndex={noIndex} />
   <body
     transition:animate={fade({ duration: 1111 })}
     class="min-h-screen bg-white dark:bg-[#252525] text-black dark:text-white overflow-x-hidden overflow-y-auto transition-colors duration-200"

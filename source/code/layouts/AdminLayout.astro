@@ -1,33 +1,100 @@
 ---
+import { createHash } from "node:crypto";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getAdminConfig } from "@/admin";
 
 const admin = getAdminConfig();
+const portalKey =
+  import.meta.env.PUBLIC_ADMIN_PORTAL_KEY ||
+  (typeof process !== "undefined" ? process.env.PUBLIC_ADMIN_PORTAL_KEY : "") ||
+  "";
+const portalKeyHash = portalKey
+  ? createHash("sha256").update(portalKey).digest("hex")
+  : "";
 ---
 
-<BaseLayout title={admin.title}>
-  <main class="min-h-screen flex flex-col items-center justify-center p-6 gap-6">
-    <div class="max-w-lg w-full border border-neutral-300 dark:border-neutral-700 rounded-lg p-6 text-center space-y-4">
-      <h1 class="text-2xl font-medium">{admin.title} — Pageel CMS</h1>
-      <p class="text-sm text-neutral-600 dark:text-neutral-300">
-        Redirecting to the standalone serverless CMS at{" "}
-        <a href={admin.cmsUrl} class="underline">{admin.cmsUrl}</a>.
-      </p>
-      <div class="pt-2">
-        <a
-          href={admin.cmsUrl}
-          rel="noopener noreferrer"
-          class="inline-block px-5 py-2.5 border border-black dark:border-white rounded hover:opacity-80 transition-opacity"
-        >
-          Open Admin CMS
-        </a>
+<BaseLayout title={`${admin.title} Portal`} noIndex={true}>
+  <main class="min-h-screen flex flex-col items-center justify-center p-6">
+    <section class="max-w-md w-full border border-neutral-300 dark:border-neutral-700 rounded-lg p-6 space-y-5 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md shadow-sm">
+      <div class="space-y-1 text-center">
+        <p class="text-xs uppercase tracking-widest text-neutral-500">Protected Route</p>
+        <h1 class="text-2xl font-medium">Admin CMS Portal</h1>
+        <p class="text-sm text-neutral-600 dark:text-neutral-300">
+          Connects to the standalone serverless Pageel CMS for this site.
+        </p>
       </div>
-    </div>
+
+      {portalKeyHash ? (
+        <form id="portal-gate" class="space-y-3">
+          <label class="block text-xs text-neutral-600 dark:text-neutral-300" for="portal-key">
+            Portal Access Key
+          </label>
+          <input
+            id="portal-key"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Enter portal access key"
+            class="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-700 rounded bg-transparent focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
+          />
+          <p id="portal-error" class="text-xs text-red-600 hidden">
+            Invalid portal access key.
+          </p>
+          <button
+            type="submit"
+            class="w-full px-4 py-2.5 text-sm border border-black dark:border-white rounded hover:opacity-80 transition-opacity cursor-pointer"
+          >
+            Unlock &amp; Open CMS
+          </button>
+        </form>
+      ) : (
+        <div class="space-y-3 text-center">
+          <a
+            id="portal-launch"
+            href={admin.cmsUrl}
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            class="inline-block w-full px-5 py-2.5 text-sm border border-black dark:border-white rounded hover:opacity-80 transition-opacity"
+          >
+            Launch Pageel CMS &rarr;
+          </a>
+          <p class="text-xs text-neutral-500">
+            Authentication is enforced on the CMS server.
+          </p>
+        </div>
+      )}
+    </section>
   </main>
 
-  <script is:inline define:vars={{ cmsUrl: admin.cmsUrl }}>
-    if (cmsUrl && typeof window !== "undefined") {
-      window.location.replace(cmsUrl);
-    }
-  </script>
+  {portalKeyHash && (
+    <script is:inline define:vars={{ cmsUrl: admin.cmsUrl, portalKeyHash }}>
+      (function () {
+        const form = document.getElementById("portal-gate");
+        const input = document.getElementById("portal-key");
+        const errEl = document.getElementById("portal-error");
+        if (!form || !input) return;
+
+        async function sha256Hex(value) {
+          const data = new TextEncoder().encode(value);
+          const digest = await crypto.subtle.digest("SHA-256", data);
+          return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          errEl?.classList.add("hidden");
+          const hash = await sha256Hex(input.value);
+          if (hash === portalKeyHash) {
+            window.location.assign(cmsUrl);
+          } else {
+            errEl?.classList.remove("hidden");
+            input.value = "";
+            input.focus();
+          }
+        });
+      })();
+    </script>
+  )}
 </BaseLayout>

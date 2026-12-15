@@ -5,11 +5,12 @@ import { SEO } from "astro-seo";
 interface Props {
   title: string;
   description?: string;
+  noIndex?: boolean;
 }
 
 const faviconBasePath = "/assets/favicons/";
 
-const { title, description } = Astro.props;
+const { title, description, noIndex = false } = Astro.props;
 ---
 
 <head>
@@ -37,6 +38,7 @@ const { title, description } = Astro.props;
     }
   </script>
   <meta charset="utf-8" />
+  {noIndex && <meta name="robots" content="noindex, nofollow" />}
   <title>{title}</title>
   <meta
     name="description"
