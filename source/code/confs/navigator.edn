@@ -1,0 +1,5 @@
+;; Navigator setting group
+{:actions [{:url "/" :label "Home"}
+           {:url "/about" :label "About"}
+           {:url "/services" :label "Services"}
+           {:url "/contact" :label "Contact"}]}

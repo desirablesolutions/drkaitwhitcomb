@@ -1,0 +1,17 @@
+---
+import ApplicationLayout from "@/layouts/ApplicationLayout.astro";
+import { getStaticPagePaths, resolvePage } from "@/routes";
+
+export function getStaticPaths() {
+  return getStaticPagePaths();
+}
+
+const { pageKey } = Astro.props as { pageKey: string };
+const page = resolvePage(pageKey);
+---
+
+<ApplicationLayout
+  title={page.title}
+  description={page.description}
+  masonry={page.masonry}
+/>

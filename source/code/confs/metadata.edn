@@ -1,0 +1,5 @@
+;; Site metadata setting group
+{:siteName "Dr. Kait Whitcomb | Licensed Psychologist"
+ :siteUrl "https://drkaitwhitcomb.com"
+ :defaultDescription "Individual therapy from a licensed psychologist in Oviedo, FL."
+ :locale "en"}

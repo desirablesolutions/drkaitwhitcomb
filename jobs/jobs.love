@@ -1,0 +1,25 @@
+@Namespace[jobs]
+
+[#job 00
+ [:status ::done]
+ [:goal <::prompt UPGRADE website deps and topology according to our patterns and setup for serverless admin-cms connection to schema.>]
+ [:targets  [code [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/>]]
+            [spec [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/spec>]]
+            [tests [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/tests>]]
+            [admin [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/admin>]]]
+@::steps :: [
+    @step[implement:admin [:status ::done]
+                          [:action <::prompt INSTALL the admin/ module into our app as a route to the application which runs from its own url.>]
+                          [:result <::prompt Added code/admin/config.ts, code/plugins/pageelCms.ts, pages/cms.astro, and updated AdminLayout.astro + astro.config.mjs for /admin and /cms routes pointing to standalone Pageel CMS URL.>]]
+    @step[refactor:topology [:status ::done]
+                            [:action <::prompt refactor code topology to decompose ui and models into atomic modules and extract all app configs into confs/ as .edn for each
+                                                setting group, based on its schema/ to be used with admin for easy GUI editting for our client. Ensure our astro app is
+                                                in client-side only app for no-server deploy.>]
+                            [:result <::prompt Extracted setting groups to code/confs/*.edn with Zod schemas and GUI field descriptors in code/schemas/, decomposed types (code/types/), atomic UI (code/ui/), static routes (code/routes/), and EDN Vite plugin (code/plugins/edn.ts). Configured output: static in astro.config.mjs.>]]
+    @step[update:dependencies [:status ::done]
+                               [:action <::prompt UPDATE astro-related depdencnies to latest and update source script alias paths for easy redeploy to vercel.>]
+                               [:result <::prompt Upgraded to astro 7.5.1, @astrojs/react 7.1.10, @astrojs/markdoc 2.1.7, @astrojs/sitemap 3.7.8, tailwindcss 4.3.5, react 19.3.1. Updated root package.json scripts and source/tsconfig.json path aliases.>]]
+    @step:finally[conclude [:status ::done]
+                           [:action <::prompt BUILD PROJECT, RUN DEV, BUMP VERSION, SUMMARIZE CHANGES AND RESULTS IN JOB.>]
+                           [:result <::prompt Built 7 static pages (bun run build), verified dev server HTTP 200 on /, /admin, /api/configs.json, passed 9/9 unit tests (bun test), and bumped version to 2.1.0.>]]
+]]

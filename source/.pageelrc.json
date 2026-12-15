@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "collections": [
+    {
+      "name": "pages",
+      "postsPath": "code/content/pages",
+      "imagesPath": "public/images/pages",
+      "imageFileTypes": ".jpg,.jpeg,.png,.webp,.gif,.avif,.svg"
+    },
+    {
+      "name": "resources",
+      "postsPath": "code/content/resources",
+      "imagesPath": "public/images/resources",
+      "imageFileTypes": ".jpg,.jpeg,.png,.webp,.gif,.avif,.svg"
+    }
+  ],
+  "settings": {}
+}

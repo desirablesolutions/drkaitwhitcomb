@@ -1,16 +1,22 @@
 {
   "name": "drkaitwhitcomb.com",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "description": "",
   "author": "Dr. Kait Whitcomb",
   "main": "index.js",
   "homepage": "https://drkaitwhitcomb.com",
   "scripts": {
-    "www:dev": "cd packages/www && bun run dev",
-    "www:build": "cd packages/www && bun run build",
-    "www:preview": "cd packages/www && bun run preview",
-    "www:astro": "cd packages/www && bun run astro",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "cd source && bun run dev",
+    "build": "cd source && bun run build",
+    "preview": "cd source && bun run preview",
+    "astro": "cd source && bun run astro",
+    "www:dev": "cd source && bun run dev",
+    "www:build": "cd source && bun run build",
+    "www:preview": "cd source && bun run preview",
+    "www:astro": "cd source && bun run astro",
+    "admin:dev": "cd admin && bun run dev",
+    "admin:build": "cd admin && bun run build",
+    "test": "cd source && bun test"
   },
   "keywords": [
     "astro",

@@ -1,0 +1,27 @@
+{
+  "extends": "./node_modules/astro/tsconfigs/strict.json",
+  "compilerOptions": {
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./code/*"],
+      "@ui/*": ["./code/ui/*"],
+      "@types/*": ["./code/types/*"],
+      "@schemas/*": ["./code/schemas/*"],
+      "@confs/*": ["./code/confs/*"],
+      "@routes/*": ["./code/routes/*"],
+      "@admin/*": ["./code/admin/*"],
+      "@plugins/*": ["./code/plugins/*"],
+      "@utils/*": ["./code/utils/*"],
+      "@hooks/*": ["./code/hooks/*"],
+      "@layouts/*": ["./code/layouts/*"],
+      "@content/*": ["./code/content/*"]
+    },
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
+  }
+}

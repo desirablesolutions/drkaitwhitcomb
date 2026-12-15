@@ -1,0 +1,15 @@
+---
+import HeaderLink from "./HeaderLink.astro";
+
+export interface Props {
+  links?: any[];
+}
+
+const { links } = Astro.props;
+
+const styles = `hidden lg:flex flex-row items-center justify-center w-full min-h-10 border-t border-black dark:border-white gap-40 no-scrollbar`;
+---
+
+<div class={styles}>
+  {links?.map((link: any) => <HeaderLink name={link?.name} url={link?.url} />)}
+</div>
