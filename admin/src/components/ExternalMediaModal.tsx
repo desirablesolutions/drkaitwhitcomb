@@ -62,9 +62,14 @@ export const ExternalMediaModal: React.FC<ExternalMediaModalProps> = ({
     setIsImporting(true);
     setError(null);
     try {
+      const csrfMatch = document.cookie.match(/(?:^|;\s*)pageel_cms_csrf=([^;]+)/);
+      const csrfToken = csrfMatch ? decodeURIComponent(csrfMatch[1]) : '';
       const res = await fetch('/api/proxy/drive-import', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(csrfToken ? { 'X-CMS-CSRF-Token': csrfToken } : {}),
+        },
         body: JSON.stringify({
           url: urlInput.trim(),
           filename: filename.trim(),
