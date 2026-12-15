@@ -15,7 +15,8 @@
     "www:preview": "cd source && bun run preview",
     "www:astro": "cd source && bun run astro",
     "admin:dev": "cd admin && bun run dev",
-    "admin:build": "cd admin && bun run build",
+    "admin:build": "cd admin && npm run build",
+    "sync:vercel": "cd source && bun run sync:vercel",
     "test": "cd source && bun test"
   },
   "keywords": [

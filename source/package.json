@@ -38,6 +38,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
+    "sync:vercel": "bun run scripts/sync-vercel.ts",
     "test": "bun test"
   }
 }

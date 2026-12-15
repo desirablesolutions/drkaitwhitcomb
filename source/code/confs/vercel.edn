@@ -1,0 +1,13 @@
+;; Vercel deployment configuration (synced to source/vercel.json and admin/vercel.json)
+{:site {:rootDirectory "source"
+        :framework "astro"
+        :installCommand "bun install"
+        :buildCommand "bun run build"
+        :outputDirectory "dist"
+        :nodeVersion "24.x"}
+ :admin {:rootDirectory "admin"
+         :url "https://drkaitwhitcomb-admin.vercel.app"
+         :framework "astro"
+         :installCommand "npm install"
+         :buildCommand "npm run build"
+         :nodeVersion "24.x"}}

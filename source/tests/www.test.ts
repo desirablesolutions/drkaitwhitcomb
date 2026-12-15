@@ -42,6 +42,7 @@ describe("Setting groups (confs/*.edn) schema validation", () => {
     "metadata",
     "navigator",
     "themes",
+    "vercel",
   ];
 
   for (const group of groups) {
