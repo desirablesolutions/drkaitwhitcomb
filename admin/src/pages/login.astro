@@ -1,22 +1,17 @@
 ---
 import { verifySession, hasEnvGitConfig, hasEnvAuth, COOKIE_NAME } from '../lib/session';
-import { getSsoRedirectUrl } from '../lib/auth-bridge';
 
-// // @para-doc [#csa-cms-cfr-sso-loop-breaker]
-// Read error query param and logout flag
 const rawError = Astro.url.searchParams.get('error') || '';
 const logoutRequested = Astro.url.searchParams.get('logout') === 'true' || !!rawError;
 
 if (logoutRequested) {
   Astro.cookies.delete(COOKIE_NAME, { path: '/' });
   Astro.cookies.delete('pageel_cms_csrf', { path: '/' });
-  // If logout was requested WITHOUT an error parameter, redirect to clean /login
   if (!rawError && Astro.url.searchParams.get('logout') === 'true') {
     return Astro.redirect('/login');
   }
 }
 
-// If already authenticated and no logout/error requested, redirect to CMS
 const sessionCookie = Astro.cookies.get(COOKIE_NAME)?.value;
 if (sessionCookie && !logoutRequested) {
   const session = await verifySession(sessionCookie);
@@ -25,30 +20,21 @@ if (sessionCookie && !logoutRequested) {
   }
 }
 
-// // @para-doc [#csa-cms-cfr-login-error-banner]
 const ALLOWED_ERRORS: Record<string, string> = {
-  GITHUB_TOKEN_EXPIRED: 'Your GitHub Token session has expired or been revoked. Please sign in again.',
-  REPO_ACCESS_DENIED: 'Unable to access GitHub repository. Please verify account permissions.',
+  GITHUB_TOKEN_EXPIRED: 'Your GitHub Token session has expired. Please sign in again.',
+  REPO_ACCESS_DENIED: 'Unable to access GitHub repository. Please verify permissions.',
   SESSION_EXPIRED: 'Your login session has expired. Please sign in again.',
 };
 
-const errorMessage = ALLOWED_ERRORS[rawError] || '';
-
-// Check if server has hardcoded Git config
+const errorMessage = ALLOWED_ERRORS[rawError] || rawError;
 const envGitConfigured = hasEnvGitConfig();
-// Check if server has hardcoded auth credentials
 const envAuthConfigured = hasEnvAuth();
-
-// Resolve PAGEEL_WORKER_URL (Worker API) for SSO bridge redirect
-const workerUrl = (typeof process !== 'undefined' ? process.env?.PAGEEL_WORKER_URL : '') || import.meta.env.PAGEEL_WORKER_URL || (Astro.locals as any)?.runtime?.env?.PAGEEL_WORKER_URL || (typeof process !== 'undefined' ? process.env?.PAGEEL_APP_URL : '') || import.meta.env.PAGEEL_APP_URL || (Astro.locals as any)?.runtime?.env?.PAGEEL_APP_URL || '';
-// // @para-doc [#csa-cms-cfr-sso-force-reauth]
-const isTokenExpired = rawError === 'GITHUB_TOKEN_EXPIRED';
-const needsForceReauth = isTokenExpired || logoutRequested;
-const hasSso = !!workerUrl;
-const baseSsoUrl = hasSso ? getSsoRedirectUrl(workerUrl, Astro.url.origin) : '';
-const ssoSeparator = baseSsoUrl.includes('?') ? '&' : '?';
-const ssoRedirectParams = needsForceReauth ? `${ssoSeparator}force_reauth=true&prompt=consent` : '';
-const ssoRedirectUrl = baseSsoUrl ? `${baseSsoUrl}${ssoRedirectParams}` : '';
+const clerkPublishableKey =
+  process.env.PUBLIC_CLERK_PUBLISHABLE_KEY || import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY || '';
+const clerkEnabled = !!(
+  clerkPublishableKey &&
+  (process.env.CLERK_SECRET_KEY || import.meta.env.CLERK_SECRET_KEY)
+);
 ---
 
 <!DOCTYPE html>
@@ -56,355 +42,190 @@ const ssoRedirectUrl = baseSsoUrl ? `${baseSsoUrl}${ssoRedirectParams}` : '';
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login — Pageel CMS</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Login — Dr. Kait Whitcomb</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #fafafa;
-      min-height: 100vh;
+      font-family: "Avenir", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F6F8F5;
+      color: #111111;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 1rem;
     }
-
-    .login-container {
+    .card {
       width: 100%;
-      max-width: 380px;
-      padding: 2rem;
+      max-width: 400px;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      border-radius: 10px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
-
-    .logo-section {
+    .brand {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
     }
-
-    .logo-icon {
-      width: 48px;
-      height: 48px;
-      background: white;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 12px;
+    .badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: #C3CFBD;
+      border: 1px solid #111111;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
     }
-
-    .logo-icon svg {
-      width: 28px;
-      height: 28px;
-    }
-
     h1 {
       font-size: 1.25rem;
-      font-weight: 600;
-      color: #111;
-      margin-bottom: 0.25rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
     }
-
-    .subtitle {
-      font-size: 0.8rem;
-      color: #888;
+    .error {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+      font-size: 0.8125rem;
+      padding: 0.625rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
     }
-
-    .form-card {
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 1.5rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-
     .field {
       margin-bottom: 1rem;
     }
-
     label {
       display: block;
       font-size: 0.75rem;
       font-weight: 500;
-      color: #555;
       margin-bottom: 0.35rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      color: #374151;
     }
-
-    input[type="text"],
-    input[type="password"] {
+    input {
       width: 100%;
-      padding: 0.55rem 0.75rem;
-      border: 1px solid #e0e0e0;
+      padding: 0.625rem 0.75rem;
+      border: 1px solid #D1D5DB;
       border-radius: 6px;
       font-size: 0.875rem;
-      color: #111;
-      background: #fafafa;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      outline: none;
+      background: #FFFFFF;
+      color: #111111;
     }
-
     input:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-      background: white;
+      outline: none;
+      border-color: #111111;
     }
-
-    .error-msg {
-      background: #fef2f2;
-      color: #dc2626;
-      font-size: 0.8rem;
-      padding: 0.5rem 0.75rem;
-      border-radius: 6px;
-      margin-bottom: 1rem;
-      border: 1px solid #fecaca;
-    }
-
-    button[type="submit"] {
+    .btn {
       width: 100%;
-      padding: 0.6rem;
-      background: #2563eb;
-      color: white;
-      border: none;
+      padding: 0.6875rem 1rem;
       border-radius: 6px;
+      border: 1px solid #111111;
+      background: #111111;
+      color: #FFFFFF;
       font-size: 0.875rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: opacity 0.15s ease;
     }
-
-    button[type="submit"]:hover {
-      background: #1d4ed8;
-    }
-
-    button[type="submit"]:active {
-      transform: scale(0.99);
-    }
-
+    .btn:hover { opacity: 0.88; }
     .divider {
       display: flex;
       align-items: center;
-      margin: 1.25rem 0 1rem;
       gap: 0.75rem;
+      margin: 1.25rem 0;
+      color: #6B7280;
+      font-size: 0.75rem;
     }
-
-    .divider::before,
-    .divider::after {
-      content: '';
+    .divider::before, .divider::after {
+      content: "";
       flex: 1;
       height: 1px;
-      background: #e5e7eb;
+      background: #E5E7EB;
     }
-
-    .divider span {
-      font-size: 0.7rem;
-      color: #aaa;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .help-text {
-      font-size: 0.7rem;
-      color: #999;
-      margin-top: 0.25rem;
-    }
-
-    .field.disabled {
-      opacity: 0.45;
-    }
-
-    .field.disabled input {
-      cursor: not-allowed;
-      background: #f0f0f0;
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 1.5rem;
-      font-size: 0.7rem;
-      color: #bbb;
-    }
-
-    .footer a {
-      color: #888;
-      text-decoration: none;
-    }
-
-    .footer a:hover {
-      color: #555;
-    }
-
-    .mode-badge {
-      display: inline-block;
-      font-size: 0.65rem;
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-      margin-left: 0.35rem;
-      font-weight: 500;
-      vertical-align: middle;
-    }
-
-    .mode-env {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .mode-dynamic {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .sso-button {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 0.6rem;
-      background: #FF5D01;
-      color: white;
-      text-decoration: none;
-      border-radius: 6px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
-      border: none;
-    }
-
-    .sso-button:hover {
-      background: #e04f00;
-    }
-
-    .sso-button:active {
-      transform: scale(0.99);
+    .clerk-box {
+      margin-bottom: 1rem;
     }
   </style>
 </head>
 <body>
-  <div class="login-container">
-    <div class="logo-section">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M9.315 7.584C12.195 3.883 16.695 1.5 21.75 1.5a.75.75 0 01.75.75c0 5.056-2.383 9.555-6.084 12.436h.001c-1.228 1.65-2.82 3.043-4.66 4.102l-1.554.894a.75.75 0 01-1.077-.925l1.625-3.525-3.525 1.625a.75.75 0 01-.925-1.077l.894-1.554c1.059-1.84 2.453-3.432 4.102-4.66zm-5.12 11.232a.75.75 0 00-.75.75v3a.75.75 0 00.75.75h3a.75.75 0 00.75-.75v-3a.75.75 0 00-.75-.75h-3z" fill="#FF5D01" fill-rule="evenodd" clip-rule="evenodd"/>
-        </svg>
+  <main class="card">
+    <div class="brand">
+      <div class="badge">KW</div>
+      <h1>Dr. Kait Whitcomb CMS</h1>
+    </div>
+
+    {errorMessage && <div class="error">{errorMessage}</div>}
+
+    {clerkEnabled && (
+      <div class="clerk-box">
+        <div id="clerk-signin"></div>
+        <div class="divider">or</div>
       </div>
-      <h1>
-        Pageel CMS
-        {hasSso
-          ? <span class="mode-badge mode-env" style="background: #ffebd8; color: #b24100;">App</span>
-          : envGitConfigured
-          ? <span class="mode-badge mode-env">Server</span>
-          : <span class="mode-badge mode-dynamic">Connect</span>
-        }
-      </h1>
-      <p class="subtitle">Sign in to manage your content</p>
-    </div>
+    )}
 
-    <div class="form-card">
-      {errorMessage && <div class="error-msg">{errorMessage}</div>}
-      
-      {hasSso ? (
-        <!-- @para-doc [#csa-cms-app-int-opt-in] -->
-        <div class="sso-section">
-          <p style="font-size: 0.85rem; color: #555; text-align: center; margin-bottom: 1.25rem; line-height: 1.45;">
-            SSO Mode is active. You will be redirected to Pageel App for authentication.
-          </p>
-          <!-- // @para-doc [#csa-cms-cfr-reauth-button-ui] -->
-          <!-- @para-doc [#csa-cms-app-int-button] -->
-          <a href={ssoRedirectUrl} class="sso-button">
-            {needsForceReauth ? 'Re-authenticate & Sign In ↗' : 'Sign In with Pageel App'}
-          </a>
-          <!-- // @para-doc [#csa-cms-cfr-full-logout-escape-hatch] -->
-          {needsForceReauth && (
-            <a href="/api/auth/logout?logout=true" class="escape-hatch-link" style="display: block; text-align: center; margin-top: 0.85rem; font-size: 0.8rem; color: #666; text-decoration: underline;">
-              Full Logout & Switch Account
-            </a>
-          )}
-        </div>
-      ) : (
-        <form method="POST" action="/api/auth/login">
-          <!-- // @para-doc [#csa-cms-cfr-server-env-hint] -->
-          {envGitConfigured && isTokenExpired && (
-            <div style="background: #fff5f5; border: 1px solid #feb2b2; border-radius: 6px; padding: 0.75rem; margin-bottom: 1rem; font-size: 0.85rem; color: #c53030; line-height: 1.4;">
-              ⚠️ <strong>Server Configuration Warning:</strong> The <code>GITHUB_TOKEN</code> variable in server <code>.env</code> has expired or been revoked. Please update <code>.env</code> on server.
-            </div>
-          )}
-
-          {!envGitConfigured && (
-            <>
-              <div class="field">
-                <label for="repo">Repository</label>
-                <input type="text" id="repo" name="repo" placeholder="owner/repo" required />
-                <p class="help-text">GitHub repository (e.g. myuser/my-blog)</p>
-              </div>
-              <!-- // @para-doc [#csa-cms-cfr-form-clear-autofill] -->
-              <div class="field">
-                <label for="token">GitHub Token</label>
-                <input
-                  type="password"
-                  id="token"
-                  name="token"
-                  placeholder="ghp_..."
-                  required
-                  autocomplete={isTokenExpired ? "off" : "current-password"}
-                  value={isTokenExpired ? "" : undefined}
-                />
-                <p class="help-text">
-                  {isTokenExpired ? (
-                    <span style="color: #d9381e;">💡 Your previous Token was rejected. Please generate a new Token at <a href="https://github.com/settings/tokens" target="_blank" style="color: #d9381e; text-decoration: underline;">GitHub Settings ↗</a></span>
-                  ) : (
-                    'Personal Access Token with repo scope'
-                  )}
-                </p>
-              </div>
-              <div class="divider"><span>Credentials</span></div>
-            </>
-          )}
-          {envAuthConfigured ? (
-            <>
-              <div class="field">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" required autocomplete="username" autofocus />
-              </div>
-              <div class="field">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required autocomplete="current-password" />
-              </div>
-            </>
-          ) : (
-            <>
-              <div class="field disabled">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" disabled placeholder="Not required (Open Mode)" />
-              </div>
-              <div class="field disabled">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" disabled placeholder="Not required (Open Mode)" />
-              </div>
-            </>
-          )}
-          <button type="submit">{envAuthConfigured ? 'Sign In' : 'Connect'}</button>
-        </form>
+    <form method="POST" action="/api/auth/login">
+      {envAuthConfigured && (
+        <>
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" required autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required autocomplete="current-password" />
+          </div>
+        </>
       )}
-    </div>
 
-    <div class="footer">
-      <a href="https://github.com/pageel/pageel-cms" target="_blank">Pageel CMS</a>
-      {hasSso ? ' — App Mode' : envGitConfigured ? ' — Server Mode' : envAuthConfigured ? ' — Connect Mode' : ' — Open Mode'}
-    </div>
-  </div>
+      {!envGitConfigured && (
+        <>
+          <div class="field">
+            <label for="repo">Repository (owner/repo)</label>
+            <input id="repo" name="repo" type="text" required placeholder="drkaitwhitcomb/drkaitwhitcomb" />
+          </div>
+          <div class="field">
+            <label for="token">GitHub Token</label>
+            <input id="token" name="token" type="password" required />
+          </div>
+        </>
+      )}
 
-  <script>
-    // // @para-doc [#csa-cms-cfr-client-cache-purge]
-    if (window.location.search.includes('logout=true') || window.location.search.includes('error=')) {
-      try {
-        localStorage.clear();
-        sessionStorage.clear();
-      } catch (e) {
-        console.warn('Unable to clear client storage cache:', e);
-      }
-    }
-  </script>
+      <button type="submit" class="btn">Sign In</button>
+    </form>
+  </main>
+
+  {clerkEnabled && (
+    <script
+      is:inline
+      define:vars={{ clerkPublishableKey }}
+    >
+      (function () {
+        const script = document.createElement('script');
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.dataset.clerkPublishableKey = clerkPublishableKey;
+        script.src = 'https://cdn.jsdelivr.net/npm/@clerk/clerk-js@latest/dist/clerk.browser.js';
+        script.onload = async function () {
+          if (!window.Clerk) return;
+          await window.Clerk.load();
+          if (window.Clerk.user) {
+            const res = await fetch('/api/auth/clerk', { method: 'POST' });
+            if (res.ok) {
+              window.location.assign('/cms');
+              return;
+            }
+          }
+          const el = document.getElementById('clerk-signin');
+          if (el) window.Clerk.mountSignIn(el);
+        };
+        document.head.appendChild(script);
+      })();
+    </script>
+  )}
 </body>
 </html>

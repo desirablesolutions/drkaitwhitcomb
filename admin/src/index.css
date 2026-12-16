@@ -1,40 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "sans-serif";
+  --font-sans: "Avenir", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --color-notion-bg: #FFFFFF;
-  --color-notion-sidebar: #F7F7F5;
-  --color-notion-hover: #EFEFEF;
-  --color-notion-text: #37352F;
-  --color-notion-muted: #787774;
-  --color-notion-border: #E9E9E7;
-  --color-notion-select: #E3E2E0;
-  --color-notion-blue: #2383E2;
+  --color-notion-sidebar: #F6F8F5;
+  --color-notion-hover: #EDF1EB;
+  --color-notion-text: #111111;
+  --color-notion-muted: #5C645A;
+  --color-notion-border: #D9E0D6;
+  --color-notion-select: #C3CFBD;
+  --color-notion-blue: #111111;
 }
 
-/* @tailwindcss/typography plugin is automatically handled in v4 if detected or via @plugin */
 @plugin "@tailwindcss/typography";
 
+html,
 body {
   background-color: #FFFFFF;
-  color: #37352F;
+  color: #111111;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 body.login-bg {
-  background-color: #F7F7F5;
+  background-color: #F6F8F5;
 }
 
-button, 
+button,
 [role="button"],
 a {
   cursor: pointer;
 }
 
-/* Scrollbar styling to be more subtle like Notion */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -42,20 +43,15 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D3D1CB;
-  border-radius: 5px;
-  border: 2px solid transparent;
-  background-clip: content-box;
+  background: #C3CFBD;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A09F9B;
-  border: 2px solid transparent;
-  background-clip: content-box;
+  background: #8FA387;
 }
 
-/* Markdown Preview Overrides */
 .markdown-preview {
-  font-family: 'Inter', sans-serif;
-  color: #37352F;
+  font-family: var(--font-sans);
+  color: #111111;
 }

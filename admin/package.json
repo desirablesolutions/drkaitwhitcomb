@@ -2,7 +2,6 @@
   "name": "pageel-cms",
   "type": "module",
   "version": "2.5.9",
-
   "bin": {
     "pageel-cms": "./bin/cli.js"
   },
@@ -22,11 +21,11 @@
     "version:check": "node scripts/check-version-sync.mjs",
     "version:sync": "node scripts/sync-package-versions.mjs"
   },
-
   "dependencies": {
     "@astrojs/check": "^0.9.9",
     "@astrojs/react": "^5.0.7",
     "@astrojs/vercel": "^10.0.8",
+    "@clerk/astro": "^4.1.45",
     "@tailwindcss/vite": "^4.2.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.3.0",
