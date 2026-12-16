@@ -1,0 +1,16 @@
+{
+  "caseId": "DS-2022-0701-KW",
+  "tenantSlug": "drkaitwhitcomb",
+  "siteName": "Dr. Kait Whitcomb | Licensed Psychologist",
+  "tagline": "Evidence-based, compassionate psychological care.",
+  "contactEmail": "therapy@drkaitwhitcomb.com",
+  "announcement": "Accepting consultations via isolated client portal.",
+  "memorabilia": {
+    "archivedMonth": "July 2022",
+    "payments": [
+      { "id": "RCPT-2022-07-01A", "amountUsd": 250 },
+      { "id": "RCPT-2022-07-15B", "amountUsd": 250 }
+    ],
+    "totalUsd": 500
+  }
+}
