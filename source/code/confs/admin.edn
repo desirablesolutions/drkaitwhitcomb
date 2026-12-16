@@ -1,7 +1,7 @@
 ;; Admin CMS (Desirable Solutions Central Cases + Pageel CMS) configuration
 {:enabled true
  :route "/admin"
- :cmsUrl "https://cases-desirablesolutions.vercel.app"
+ :cmsUrl "https://cases-desirablesolutions.sevalla.app"
  :accountUrl "https://desirablesolutions.com/account?invite=kw-july-2022-whitcomb"
  :legacyAdminUrl "https://drkaitwhitcomb-admin.vercel.app"
  :tenantSlug "drkaitwhitcomb"
