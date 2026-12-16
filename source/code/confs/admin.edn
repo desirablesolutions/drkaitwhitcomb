@@ -1,12 +1,10 @@
-;; Admin CMS (Desirable Solutions Central Cases + Pageel CMS) configuration
-{:enabled true
- :route "/admin"
- :cmsUrl "https://cases-desirablesolutions.sevalla.app"
- :accountUrl "https://desirablesolutions.com/account?invite=kw-july-2022-whitcomb"
- :legacyAdminUrl "https://drkaitwhitcomb-admin.vercel.app"
- :tenantSlug "drkaitwhitcomb"
- :caseId "DS-2022-0701-KW"
- :title "Admin"
- :contentDir "code/content"
- :confsDir "code/confs"
- :schemasDir "code/schemas"}
+;; Admin CMS (Pageel CMS) configuration
+{
+  :enabled true
+  :route "/admin"
+  :cmsUrl "https://cases.desirable.solutions"
+  :title "Admin"
+  :contentDir "code/content"
+  :confsDir "code/confs"
+  :schemasDir "code/schemas"
+}

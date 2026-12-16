@@ -17,7 +17,7 @@ export default defineConfig({
     sitemap(),
     icon(),
     pageelCms({
-      cmsUrl: process.env.PUBLIC_PAGEEL_CMS_URL || "https://drkaitwhitcomb-admin.vercel.app",
+      cmsUrl: process.env.PUBLIC_PAGEEL_CMS_URL || "https://cases.desirable.solutions",
       adminRoute: "/cms",
       autoConfig: true,
       contentDir: "code/content",

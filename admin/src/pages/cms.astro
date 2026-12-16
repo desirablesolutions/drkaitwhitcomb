@@ -3,16 +3,62 @@
 // Protected by middleware (requires session cookie)
 import '../index.css';
 import CmsClient from '../components/CmsClient';
+import pkg from '../../package.json';
+import rootPkg from '../../../package.json';
 ---
 
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <title>Pageel CMS</title>
+  <title>Dr. Kait Whitcomb — Pageel CMS</title>
 </head>
 <body>
   <CmsClient client:only="react" />
+
+  <aside
+    aria-label="Connection status and version"
+    class="fixed bottom-3 right-3 z-40 flex items-center gap-2 rounded-full border border-[#111111]/20 bg-white/90 px-3 py-1.5 text-[11px] text-[#111111] shadow-sm backdrop-blur-md"
+  >
+    <span class="inline-flex items-center gap-1.5">
+      <span id="cms-sec-dot" class="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
+      <span id="cms-sec-label">TLS · HMAC Session</span>
+    </span>
+    <span class="text-[#5C645A]" aria-hidden="true">|</span>
+    <a
+      href="https://drkaitwhitcomb.com/admin"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-medium hover:underline"
+      title="Site Admin Portal"
+    >
+      /admin · v{rootPkg.version}
+    </a>
+    <span class="hidden sm:inline text-[#5C645A]" aria-hidden="true">
+      (CMS v{pkg.version})
+    </span>
+  </aside>
+
+  <script is:inline>
+    (function () {
+      const dot = document.getElementById('cms-sec-dot');
+      const label = document.getElementById('cms-sec-label');
+      if (!dot || !label) return;
+      const isHttps = window.location.protocol === 'https:';
+      const hasCsrf = document.cookie.includes('pageel_cms_csrf=');
+      if (isHttps && hasCsrf) {
+        dot.className = 'h-2 w-2 rounded-full bg-emerald-600';
+        label.textContent = 'TLS + HMAC + CSRF';
+      } else if (hasCsrf) {
+        dot.className = 'h-2 w-2 rounded-full bg-amber-500';
+        label.textContent = 'Local · HMAC + CSRF';
+      } else {
+        dot.className = 'h-2 w-2 rounded-full bg-amber-500';
+        label.textContent = isHttps ? 'TLS · Session' : 'Local Dev';
+      }
+    })();
+  </script>
 </body>
 </html>

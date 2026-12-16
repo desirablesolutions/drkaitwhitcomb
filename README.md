@@ -51,9 +51,9 @@ cd admin && bun install && bun run dev
    - **Root Directory:** `source`
    - **Build Command:** `bun run build`
    - **Output Directory:** `dist`
-   - **Optional Env:** `PUBLIC_PAGEEL_CMS_URL` (defaults to `https://drkaitwhitcomb-admin.vercel.app`)
+   - **Optional Env:** `PUBLIC_PAGEEL_CMS_URL` (defaults to `https://cases.desirable.solutions`)
 
-2. **Self-Hosted Admin CMS (`drkaitwhitcomb-admin.vercel.app`)**
+2. **Self-Hosted Admin CMS (`cases.desirable.solutions`)**
    - **Root Directory:** `admin`
    - **Required Env Vars:** `CMS_USER`, `CMS_PASS_HASH`, `CMS_SECRET`, `CMS_REPO`, `CMS_SERVICE=github`, `GITHUB_TOKEN` (fine-grained PAT scoped to this repo)
    - **Optional Env Vars:** `GOOGLE_DRIVE_API_KEY` (enables browsing shared Google Drive folders in Media)

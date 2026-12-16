@@ -6,7 +6,7 @@
         :outputDirectory "dist"
         :nodeVersion "24.x"}
  :admin {:rootDirectory "admin"
-         :url "https://drkaitwhitcomb-admin.vercel.app"
+         :url "https://cases.desirable.solutions"
          :framework "astro"
          :installCommand "npm install"
          :buildCommand "npm run build"
