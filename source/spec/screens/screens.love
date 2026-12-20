@@ -2,31 +2,26 @@
           [:requires [layouts [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/spec/layouts/layouts.love>]]]]
 
 [#job 00 refactor:website
-  [:intent <::prompt Compose /admin from modular Admin components mounting the official Clerk SignIn widget with no impromptu layout or Cases gateway button, keep Footer agency indicator inline, and center-right float Navigator at 4em margin.>]]
+  [:intent <::prompt Compose /admin as a calm, theme-aware first-party Clerk handoff to cases.desirable.solutions/cases/drkaitwhitcomb with zero client DNS dependency.>]]
 
 @::contract :: [
   :assertions [
-    :no_demo_auth <::prompt /admin must not ship hardcoded demo passwords, fallback password forms, or fake OAuth flows.>
-    :official_clerk_signin <::prompt /admin mounts Clerk JS v5 clerk.mountSignIn and clerk.mountUserButton directly.>
-    :no_cases_gateway_button <::prompt /admin unauthenticated state must NOT render an Open Cases CMS Gateway button.>
-    :component_composition <::prompt /admin imports AdminHeader, AdminAuthPanel, AdminCmsPanel, and AdminFooter rather than inline impromptu markup.>
+    :first_party_clerk_handoff <::prompt /admin navigates top-level to cases.desirable.solutions/cases/drkaitwhitcomb so Clerk cookies and Google OAuth work across every browser without client DNS.>
+    :no_demo_auth <::prompt /admin ships zero demo passwords, fake OAuth flows, or cross-origin iframes.>
+    :component_composition <::prompt /admin imports AdminHeader, AdminAuthPanel, and AdminFooter.>
     :theme_parity <::prompt /admin syncs localStorage key theme with Head.astro across light (#ffffff) and dark (#252525).>
-    :footer_inline_indicator <::prompt Footer agency tag sits inline with copyright as a compact liquid-glass indicator with zero layout displacement.>
-    :navigator_center_right <::prompt Floating Navigator defaults to center-right with 4em edge margin.>
+    :footer_inline_indicator <::prompt Footer agency tag sits inline to the left of copyright with viewport-clamped liquid-glass dropdown.>
+    :navigator_center_right <::prompt Floating Navigator defaults to center-right with 4em edge margin and does not render until positioned.>
   ]
   :creations [
     :admin_header <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminHeader.astro>
     :admin_auth_panel <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminAuthPanel.astro>
-    :admin_cms_panel <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminCmsPanel.astro>
     :admin_footer <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminFooter.astro>
-    :admin_barrel <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/index.ts>
   ]
   :selections [
-    :primary_gateway <::url https://cases.desirable.solutions>
+    :handoff_url <::url https://cases.desirable.solutions/cases/drkaitwhitcomb>
     :agency_url <::url https://desirable.solutions>
     :avatar_asset <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/public/assets/favicons/android-chrome-192x192.png>
-    :brand_icon_light <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/public/assets/icons/desirablesolutions/desirablesolutions.dark.png>
-    :brand_icon_dark <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/public/assets/icons/desirablesolutions/desirablesolutions.png>
   ]
   :invariants [
     :static_output <::prompt drkaitwhitcomb/source builds cleanly as Astro static output.>
@@ -44,19 +39,15 @@
 @::view:components :: [
   :header [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminHeader.astro>]
   :auth [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminAuthPanel.astro>]
-  :cms [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminCmsPanel.astro>]
   :footer [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminFooter.astro>]
 ]
 
 @::controller:hooks :: [
-  clerk:mountSignIn []
-  clerk:mountUserButton []
   gateway:health []
   theme:sync []
-  cms:publish []
 ]
 
-@::model:slots :: [:header :auth :cms :footer]
+@::model:slots :: [:header :auth :footer]
 
 @::view :: [
   :header [
@@ -64,17 +55,12 @@
     :title <::text Dr. Kait Whitcomb, LLC>
     :subtitle <::text Your Admin Signin>
     :description <::text drkaitwhitcomb.com>
-    :status <::pattern secured|lockdown|offline>
+    :status <::pattern secured|maintenance|offline>
     :theme:toggle
   ]
   :auth [
-    :provider ::clerk_signin_widget
-    :fallback <::text Lockdown notice without gateway button when key is missing>
-  ]
-  :cms [
-    :user_button ::clerk_user_button
-    :form [:siteName :tagline :contactEmail :announcement]
-    :submit <::text Publish Changes via Cases CMS>
+    :title <::text Sign-in>
+    :action <::url https://cases.desirable.solutions/cases/drkaitwhitcomb>
   ]
   :footer [
     :back_link <::text drkaitwhitcomb.com>

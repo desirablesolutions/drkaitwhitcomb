@@ -3,7 +3,6 @@ import AdminLayout from "@/layouts/AdminLayout.astro";
 import {
   AdminHeader,
   AdminAuthPanel,
-  AdminCmsPanel,
   AdminFooter,
 } from "@/components/Admin";
 import { getAdminConfig } from "@/admin";
@@ -18,35 +17,14 @@ const cmsUrl = (
   "https://cases.desirable.solutions"
 ).replace(/\/+$/, "");
 
-const DEFAULT_CLERK_PUBLISHABLE_KEY =
-  "pk_live_Y2xlcmsuY2FzZXMuZGVzaXJhYmxlLnNvbHV0aW9ucyQ";
-
-const clerkPublishableKey =
-  import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY ||
-  import.meta.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ||
-  (typeof process !== "undefined"
-    ? process.env.PUBLIC_CLERK_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-    : "") ||
-  DEFAULT_CLERK_PUBLISHABLE_KEY;
-
-const clerkFrontendApi = (() => {
-  if (!clerkPublishableKey) return "";
-  const match = clerkPublishableKey.match(/^pk_(?:live|test)_(.+)$/);
-  if (!match) return "";
-  try {
-    const decoded = Buffer.from(match[1], "base64").toString("utf8").replace(/\$+$/, "");
-    return decoded.startsWith("http") ? decoded : `https://${decoded}`;
-  } catch {
-    return "";
-  }
-})();
+const targetUrl = `${cmsUrl}/cases/${bundle.tenantSlug}`;
 ---
 
 <AdminLayout
   title="Sign-in · Dr. Kait Whitcomb, LLC"
-  description="Secured Clerk-authenticated gateway to your content and case management system."
+  description="First-party Clerk-authenticated handoff to your content and case management workspace."
 >
-  <main id="auth-shell" class="w-full max-w-[460px] transition-all duration-300 space-y-5">
+  <main class="w-full max-w-[440px] space-y-5">
     <AdminHeader
       avatarSrc="/assets/favicons/android-chrome-192x192.png"
       title="Dr. Kait Whitcomb, LLC"
@@ -54,122 +32,21 @@ const clerkFrontendApi = (() => {
       description="drkaitwhitcomb.com"
     />
 
-    <AdminAuthPanel clerkConfigured={Boolean(clerkPublishableKey && clerkFrontendApi)} />
-
-    <AdminCmsPanel
-      caseId={bundle.caseId}
-      tenantSlug={bundle.tenantSlug}
-      cmsUrl={cmsUrl}
-      siteName={bundle.siteName}
-      tagline={bundle.tagline}
-      contactEmail={bundle.contactEmail}
-      announcement={bundle.announcement}
-    />
+    <AdminAuthPanel targetUrl={targetUrl} tenantSlug={bundle.tenantSlug} />
 
     <AdminFooter version={pkg.version} agencyUrl="https://desirable.solutions" />
   </main>
 
-  <script
-    is:inline
-    define:vars={{ cmsUrl, clerkPublishableKey, clerkFrontendApi }}
-  >
+  <script is:inline define:vars={{ cmsUrl }}>
     (function () {
-      const shell = document.getElementById("auth-shell");
-      const signinView = document.getElementById("signin-view");
-      const cmsView = document.getElementById("cms-view");
-      const mountEl = document.getElementById("clerk-signin-mount");
-      const loadingEl = document.getElementById("clerk-loading");
-      const errEl = document.getElementById("clerk-error");
-      const userBtnEl = document.getElementById("clerk-user-button");
       const tag = document.getElementById("gateway-status-tag");
       const tagDot = document.getElementById("gateway-status-dot");
       const tagText = document.getElementById("gateway-status-text");
       const themeToggle = document.getElementById("theme-toggle");
       const themeLabel = document.getElementById("theme-toggle-label");
-      const signoutBtn = document.getElementById("signout-btn");
-      const sessionUser = document.getElementById("session-user");
-      const sessionMeta = document.getElementById("session-meta");
-      const cmsForm = document.getElementById("cms-form");
-      const cmsStatus = document.getElementById("cms-status");
-
-      let clerkInstance = null;
-      let signInMounted = false;
-      let userBtnMounted = false;
 
       function isDarkMode() {
         return document.documentElement.classList.contains("dark");
-      }
-
-      function getClerkAppearance() {
-        const dark = isDarkMode();
-        return {
-          variables: {
-            colorPrimary: dark ? "#f5f5f5" : "#111111",
-            colorPrimaryForeground: dark ? "#111111" : "#ffffff",
-            colorBackground: dark ? "#1a1a1a" : "#ffffff",
-            colorInputBackground: dark ? "#111111" : "#fafafa",
-            colorText: dark ? "#f5f5f5" : "#111111",
-            colorTextSecondary: dark ? "#a3a3a3" : "#525252",
-            colorInputText: dark ? "#f5f5f5" : "#111111",
-            colorNeutral: dark ? "#f5f5f5" : "#111111",
-            colorDanger: dark ? "#f87171" : "#b91c1c",
-            borderRadius: "0.75rem",
-            fontFamily: "Avenir, system-ui, sans-serif",
-          },
-          elements: {
-            rootBox: "w-full flex justify-center",
-            cardBox: "w-full shadow-none",
-            card: dark
-              ? "w-full bg-neutral-900/85 border border-white/12 backdrop-blur-md shadow-sm rounded-2xl p-6 sm:p-7"
-              : "w-full bg-white/92 border border-black/10 backdrop-blur-md shadow-sm rounded-2xl p-6 sm:p-7",
-            headerTitle: dark ? "text-xl text-white tracking-tight" : "text-xl text-black tracking-tight",
-            headerSubtitle: dark ? "text-xs text-neutral-400" : "text-xs text-neutral-600",
-            socialButtonsBlockButton: dark
-              ? "min-h-[42px] rounded-xl border border-white/15 bg-neutral-800 hover:bg-neutral-700 text-white"
-              : "min-h-[42px] rounded-xl border border-black/15 bg-white hover:bg-neutral-50 text-black",
-            dividerLine: dark ? "bg-white/12" : "bg-black/10",
-            dividerText: dark ? "text-[11px] uppercase tracking-widest text-neutral-400" : "text-[11px] uppercase tracking-widest text-neutral-500",
-            formFieldLabel: dark ? "text-xs text-neutral-300" : "text-xs text-neutral-700",
-            formFieldInput: dark
-              ? "min-h-[42px] rounded-xl border border-white/20 bg-neutral-950/70 text-white focus:ring-2 focus:ring-white/30"
-              : "min-h-[42px] rounded-xl border border-black/15 bg-white text-black focus:ring-2 focus:ring-black/20",
-            formFieldInputShowPasswordButton: dark ? "text-neutral-400 hover:text-white" : "text-neutral-500 hover:text-black",
-            formButtonPrimary: dark
-              ? "min-h-[42px] rounded-xl bg-white text-black hover:opacity-85 transition-opacity"
-              : "min-h-[42px] rounded-xl bg-black text-white hover:opacity-85 transition-opacity",
-            footerAction: "hidden",
-            footer: "hidden",
-          },
-        };
-      }
-
-      function getClerkLocalization() {
-        return {
-          signIn: {
-            start: {
-              title: "Sign-in",
-              subtitle: "Continue to your content & case management system with your credentials.",
-              actionText: "",
-              actionLink: "",
-            },
-          },
-        };
-      }
-
-      function mountOfficialSignIn(clerk) {
-        if (!mountEl || clerk.user) return;
-        if (loadingEl) loadingEl.remove();
-        if (signInMounted) {
-          clerk.unmountSignIn(mountEl);
-          signInMounted = false;
-        }
-        clerk.mountSignIn(mountEl, {
-          routing: "hash",
-          fallbackRedirectUrl: `${window.location.origin}/admin`,
-          forceRedirectUrl: `${window.location.origin}/admin`,
-          appearance: getClerkAppearance(),
-        });
-        signInMounted = true;
       }
 
       function applyTheme(dark) {
@@ -179,9 +56,6 @@ const clerkFrontendApi = (() => {
           localStorage.setItem("theme", dark ? "dark" : "light");
         } catch {}
         if (themeLabel) themeLabel.textContent = dark ? "Light" : "Dark";
-        if (clerkInstance && !clerkInstance.user && signInMounted) {
-          mountOfficialSignIn(clerkInstance);
-        }
       }
 
       let storedTheme = null;
@@ -199,161 +73,21 @@ const clerkFrontendApi = (() => {
         const map = {
           secured: ["bg-emerald-500", "text-emerald-700 dark:text-emerald-300 border-emerald-600/25 bg-emerald-500/10"],
           maintenance: ["bg-sky-500", "text-sky-700 dark:text-sky-300 border-sky-600/25 bg-sky-500/10"],
-          lockdown: ["bg-amber-500", "text-amber-700 dark:text-amber-300 border-amber-600/25 bg-amber-500/10"],
           offline: ["bg-red-500", "text-red-700 dark:text-red-300 border-red-600/25 bg-red-500/10"],
         };
-        const [dotColor, pillColor] = map[state] || map.lockdown;
+        const [dotColor, pillColor] = map[state] || map.maintenance;
         if (tagDot) tagDot.className = `w-1.5 h-1.5 rounded-full ${dotColor}`;
         if (tag) tag.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] uppercase tracking-wider border ${pillColor}`;
         if (tagText) tagText.textContent = state;
       }
 
-      // Live gateway health check with fallback to avoid false "offline" during deploys/CORS
       fetch(`${cmsUrl}/api/health`, { mode: "cors" })
-        .then((r) => {
-          if (r.ok) {
-            setStatus(clerkPublishableKey ? "secured" : "lockdown");
-          } else {
-            // Server responded (e.g., 404 before /api/health deploy)
-            setStatus(clerkPublishableKey ? "secured" : "maintenance");
-          }
-        })
+        .then((r) => setStatus(r.ok ? "secured" : "maintenance"))
         .catch(() => {
           fetch(cmsUrl, { mode: "no-cors" })
-            .then(() => setStatus(clerkPublishableKey ? "maintenance" : "lockdown"))
+            .then(() => setStatus("maintenance"))
             .catch(() => setStatus("offline"));
         });
-
-      function showError(msg) {
-        if (!errEl) return;
-        errEl.textContent = msg;
-        errEl.classList.remove("hidden");
-      }
-
-      function renderClerkState(clerk) {
-        if (clerk?.user && clerk?.session) {
-          if (signInMounted && mountEl) {
-            clerk.unmountSignIn(mountEl);
-            signInMounted = false;
-          }
-          const email = clerk.user.primaryEmailAddress?.emailAddress || clerk.user.username || "Admin";
-          if (sessionUser) sessionUser.textContent = email;
-          const expires = clerk.session.expireAt ? new Date(clerk.session.expireAt).toLocaleTimeString() : "active";
-          if (sessionMeta) sessionMeta.textContent = `Clerk session · expires ${expires}`;
-          if (userBtnEl && !userBtnMounted) {
-            clerk.mountUserButton(userBtnEl, { appearance: getClerkAppearance() });
-            userBtnMounted = true;
-          }
-          shell?.classList.remove("max-w-[460px]");
-          shell?.classList.add("max-w-[680px]");
-          signinView?.classList.add("hidden");
-          cmsView?.classList.remove("hidden");
-        } else {
-          if (userBtnMounted && userBtnEl) {
-            clerk.unmountUserButton(userBtnEl);
-            userBtnMounted = false;
-          }
-          shell?.classList.remove("max-w-[680px]");
-          shell?.classList.add("max-w-[460px]");
-          cmsView?.classList.add("hidden");
-          signinView?.classList.remove("hidden");
-          mountOfficialSignIn(clerk);
-        }
-      }
-
-      function loadClerkScript() {
-        const urls = [
-          `${clerkFrontendApi}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`,
-          "https://cdn.jsdelivr.net/npm/@clerk/clerk-js@5/dist/clerk.browser.js",
-        ];
-
-        const tryLoad = (idx) =>
-          new Promise((resolve, reject) => {
-            if (window.Clerk) return resolve(window.Clerk);
-            if (idx >= urls.length) {
-              return reject(
-                new Error(
-                  "Clerk SDK could not load. Run DNS/SSL verification in your Clerk Dashboard for clerk.cases.desirable.solutions."
-                )
-              );
-            }
-            const script = document.createElement("script");
-            script.src = urls[idx];
-            script.crossOrigin = "anonymous";
-            script.setAttribute("data-clerk-publishable-key", clerkPublishableKey);
-            script.onload = () => resolve(window.Clerk);
-            script.onerror = () => {
-              script.remove();
-              tryLoad(idx + 1).then(resolve).catch(reject);
-            };
-            document.head.appendChild(script);
-          });
-
-        return tryLoad(0);
-      }
-
-      if (clerkPublishableKey && clerkFrontendApi) {
-        loadClerkScript()
-          .then(async (clerk) => {
-            await clerk.load({
-              appearance: getClerkAppearance(),
-              localization: getClerkLocalization(),
-            });
-            clerkInstance = clerk;
-            clerk.addListener(() => renderClerkState(clerk));
-            renderClerkState(clerk);
-          })
-          .catch((err) => {
-            setStatus("lockdown");
-            if (loadingEl) loadingEl.remove();
-            showError(err?.message || "Unable to initialize Clerk Sign-in.");
-          });
-      } else {
-        setStatus("lockdown");
-      }
-
-      signoutBtn?.addEventListener("click", async () => {
-        if (clerkInstance) {
-          await clerkInstance.signOut();
-          renderClerkState(clerkInstance);
-        }
-      });
-
-      cmsForm?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!cmsStatus) return;
-        cmsStatus.classList.remove("hidden");
-        cmsStatus.className = "text-xs rounded-xl px-3.5 py-2.5 border border-black/10 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.05]";
-        cmsStatus.textContent = "Publishing verified changes to cases.desirable.solutions...";
-
-        try {
-          if (!clerkInstance?.session) {
-            throw new Error("No active Clerk session. Please sign in again.");
-          }
-          const token = await clerkInstance.session.getToken();
-          if (!token) {
-            throw new Error("Could not acquire a signed Clerk session token.");
-          }
-          const data = Object.fromEntries(new FormData(cmsForm).entries());
-          const res = await fetch(`${cmsUrl}/api/cms/publish`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-            },
-            body: JSON.stringify({ cmsContent: data }),
-          });
-          const json = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            throw new Error(json.error || `Gateway returned HTTP ${res.status}`);
-          }
-          cmsStatus.className = "text-xs rounded-xl px-3.5 py-2.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
-          cmsStatus.textContent = `Published successfully (${json.commitSha || "synced"}).`;
-        } catch (err) {
-          cmsStatus.className = "text-xs rounded-xl px-3.5 py-2.5 border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300";
-          cmsStatus.textContent = err.message || "Publish failed.";
-        }
-      });
     })();
   </script>
 </AdminLayout>
