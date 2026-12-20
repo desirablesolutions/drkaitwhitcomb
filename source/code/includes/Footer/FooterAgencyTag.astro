@@ -1,14 +1,22 @@
 ---
+import pkg from "../../../package.json";
+
 export interface Props {
   tag: {
-    url: string;
-    image: {
-      src: string;
+    url?: string;
+    learnMoreText?: string;
+    version?: string;
+    image?: {
+      src?: string;
+      url?: string;
     };
   };
 }
 
-const targetUrl = "https://desirable.solutions";
+const { tag } = Astro.props;
+const targetUrl = tag?.url || tag?.image?.url || "https://desirable.solutions";
+const learnMoreText = tag?.learnMoreText || "Learn more";
+const buildVersion = tag?.version || pkg.version;
 ---
 
 <span class="ds-agency-wrap relative z-50 inline-flex items-center align-middle" data-ds-agency>
@@ -67,8 +75,14 @@ const targetUrl = "https://desirable.solutions";
         alt=""
         aria-hidden="true"
       />
-      <span>Learn more</span>
+      <span>{learnMoreText}</span>
+      <span class="ml-auto opacity-60" aria-hidden="true">&nearr;</span>
     </a>
+    <div class="relative z-10 h-px w-full bg-black/10 dark:bg-white/12 my-1" aria-hidden="true"></div>
+    <div class="relative z-10 flex items-center justify-between text-[10px] tracking-wide text-neutral-500 dark:text-neutral-400">
+      <span>Build</span>
+      <span>v{buildVersion}</span>
+    </div>
   </div>
 </span>
 
@@ -111,7 +125,8 @@ const targetUrl = "https://desirable.solutions";
   }
 
   .ds-blob-dropdown {
-    display: inline-flex;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     top: -9999px;
     left: -9999px;
