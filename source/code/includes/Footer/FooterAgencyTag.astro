@@ -8,11 +8,205 @@ export interface Props {
   };
 }
 
-const styles = `absolute mb-4 ease-in-out bg-black bg-opacity-50 rounded-full cursor-pointer bottom-10 hover:opacity-90 opacity-70 right-2 lg:left-2 h-12 w-12`;
-
-const { tag } = Astro.props;
+const targetUrl = "https://desirable.solutions";
 ---
 
-<a href={tag?.url} class:list={styles}>
-  <img class="object-contain rounded-full h-12 w-12" src={tag?.image?.src} />
-</a>
+<span class="ds-agency-wrap relative z-50 inline-flex items-center align-middle" data-ds-agency>
+  <button
+    type="button"
+    class="ds-liquid-btn relative inline-flex h-6 w-6 items-center justify-center overflow-hidden rounded-full border border-black/15 bg-white/70 shadow-xs backdrop-blur-md transition-transform duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/20 dark:bg-white/10 dark:focus-visible:ring-white/40 cursor-pointer"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-label="Built by Desirable Solutions — Learn more"
+    title="Built by Desirable Solutions"
+    data-ds-agency-toggle
+  >
+    <span class="ds-liquid-shine pointer-events-none" aria-hidden="true"></span>
+    <img
+      class="relative z-10 h-3.5 w-3.5 object-contain block dark:hidden"
+      src="/assets/icons/desirablesolutions/desirablesolutions.dark.png"
+      alt="Desirable Solutions"
+      loading="lazy"
+    />
+    <img
+      class="relative z-10 h-3.5 w-3.5 object-contain hidden dark:block"
+      src="/assets/icons/desirablesolutions/desirablesolutions.png"
+      alt="Desirable Solutions"
+      loading="lazy"
+    />
+    <span
+      class="absolute bottom-0 right-0 z-20 h-1.5 w-1.5 rounded-full bg-emerald-500 ring-1 ring-white dark:ring-[#252525]"
+      aria-hidden="true"
+    ></span>
+  </button>
+
+  <div
+    class="ds-blob-dropdown fixed z-[100] hidden min-w-[168px] max-w-[calc(100vw-24px)] origin-bottom-left items-center gap-2 rounded-[18px] border border-black/12 bg-white/95 px-3 py-2 text-xs text-black shadow-lg backdrop-blur-xl dark:border-white/18 dark:bg-neutral-900/95 dark:text-white"
+    role="menu"
+    data-ds-agency-menu
+  >
+    <span class="ds-liquid-shine ds-liquid-shine--soft pointer-events-none" aria-hidden="true"></span>
+    <a
+      href={targetUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      role="menuitem"
+      class="relative z-10 inline-flex w-full items-center gap-2 whitespace-nowrap hover:opacity-75 transition-opacity"
+    >
+      <img
+        class="h-3.5 w-3.5 object-contain block dark:hidden shrink-0"
+        src="/assets/icons/desirablesolutions/desirablesolutions.dark.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <img
+        class="h-3.5 w-3.5 object-contain hidden dark:block shrink-0"
+        src="/assets/icons/desirablesolutions/desirablesolutions.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <span>Learn more</span>
+      <span class="ml-auto opacity-60" aria-hidden="true">&nearr;</span>
+    </a>
+  </div>
+</span>
+
+<style>
+  @keyframes dsLiquidShineLoop {
+    0% {
+      transform: translateX(-140%) skewX(-22deg);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.65;
+    }
+    55% {
+      transform: translateX(180%) skewX(-22deg);
+      opacity: 0.15;
+    }
+    100% {
+      transform: translateX(180%) skewX(-22deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes dsBlobReveal {
+    0% {
+      opacity: 0;
+      transform: translateY(6px) scale(0.92);
+      border-radius: 26px 16px 22px 14px;
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      border-radius: 18px;
+    }
+  }
+
+  .ds-liquid-shine {
+    position: absolute;
+    inset: -20% 0;
+    width: 55%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.72) 50%,
+      transparent 100%
+    );
+    animation: dsLiquidShineLoop 7.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  .ds-liquid-shine--soft {
+    opacity: 0.4;
+    animation-duration: 9s;
+  }
+
+  .ds-blob-dropdown.is-open {
+    display: inline-flex;
+    animation: dsBlobReveal 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-liquid-shine,
+    .ds-blob-dropdown.is-open {
+      animation: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const PAD = 12;
+    const GAP = 8;
+
+    document.querySelectorAll("[data-ds-agency]").forEach((wrap) => {
+      if (wrap.dataset.bound === "1") return;
+      wrap.dataset.bound = "1";
+      const btn = wrap.querySelector("[data-ds-agency-toggle]");
+      const menu = wrap.querySelector("[data-ds-agency-menu]");
+      if (!btn || !menu) return;
+
+      const positionMenu = () => {
+        if (!menu.classList.contains("is-open")) return;
+        const btnRect = btn.getBoundingClientRect();
+        const menuRect = menu.getBoundingClientRect();
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        // Horizontal: align with button's left edge, clamped inside viewport
+        let left = btnRect.left;
+        if (left + menuRect.width + PAD > vw) {
+          left = vw - menuRect.width - PAD;
+        }
+        if (left < PAD) left = PAD;
+
+        // Vertical: prefer above button; flip below if insufficient room above
+        let top = btnRect.top - menuRect.height - GAP;
+        if (top < PAD) {
+          top = Math.min(vh - menuRect.height - PAD, btnRect.bottom + GAP);
+          menu.style.transformOrigin = "top left";
+        } else {
+          menu.style.transformOrigin = "bottom left";
+        }
+        if (top < PAD) top = PAD;
+
+        menu.style.left = `${Math.round(left)}px`;
+        menu.style.top = `${Math.round(top)}px`;
+      };
+
+      const close = () => {
+        menu.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+      };
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = menu.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          // Portal to body so ancestor backdrop-filter/overflow never clips it
+          if (menu.parentElement !== document.body) {
+            document.body.appendChild(menu);
+          }
+          requestAnimationFrame(positionMenu);
+        }
+      });
+
+      window.addEventListener("resize", positionMenu, { passive: true });
+      window.addEventListener("scroll", positionMenu, { passive: true });
+
+      document.addEventListener("click", (e) => {
+        if (!wrap.contains(e.target) && !menu.contains(e.target)) close();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") close();
+      });
+
+      document.addEventListener("astro:before-swap", () => {
+        if (menu.parentElement === document.body) menu.remove();
+      });
+    });
+  })();
+</script>

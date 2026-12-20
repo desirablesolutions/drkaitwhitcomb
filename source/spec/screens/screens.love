@@ -1,0 +1,83 @@
+@Namespace[screens:screens
+          [:requires [layouts [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/spec/layouts/layouts.love>]]]]
+
+[#job 00 refactor:website
+  [:intent <::prompt Compose /admin from modular Admin components mounting the official Clerk SignIn widget with no impromptu layout or Cases gateway button, keep Footer agency indicator inline, and center-right float Navigator at 4em margin.>]]
+
+@::contract :: [
+  :assertions [
+    :no_demo_auth <::prompt /admin must not ship hardcoded demo passwords, fallback password forms, or fake OAuth flows.>
+    :official_clerk_signin <::prompt /admin mounts Clerk JS v5 clerk.mountSignIn and clerk.mountUserButton directly.>
+    :no_cases_gateway_button <::prompt /admin unauthenticated state must NOT render an Open Cases CMS Gateway button.>
+    :component_composition <::prompt /admin imports AdminHeader, AdminAuthPanel, AdminCmsPanel, and AdminFooter rather than inline impromptu markup.>
+    :theme_parity <::prompt /admin syncs localStorage key theme with Head.astro across light (#ffffff) and dark (#252525).>
+    :footer_inline_indicator <::prompt Footer agency tag sits inline with copyright as a compact liquid-glass indicator with zero layout displacement.>
+    :navigator_center_right <::prompt Floating Navigator defaults to center-right with 4em edge margin.>
+  ]
+  :creations [
+    :admin_header <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminHeader.astro>
+    :admin_auth_panel <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminAuthPanel.astro>
+    :admin_cms_panel <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminCmsPanel.astro>
+    :admin_footer <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminFooter.astro>
+    :admin_barrel <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/index.ts>
+  ]
+  :selections [
+    :primary_gateway <::url https://cases.desirable.solutions>
+    :agency_url <::url https://desirable.solutions>
+    :avatar_asset <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/public/assets/favicons/android-chrome-192x192.png>
+    :brand_icon_light <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/public/assets/icons/desirablesolutions/desirablesolutions.dark.png>
+    :brand_icon_dark <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/public/assets/icons/desirablesolutions/desirablesolutions.png>
+  ]
+  :invariants [
+    :static_output <::prompt drkaitwhitcomb/source builds cleanly as Astro static output.>
+    :isolated_secrets <::prompt No secret keys ever enter client bundles.>
+    :balanced_spec <::prompt All .love spec files pass love check with zero errors.>
+  ]
+]
+
+[#screen authentication
+  [:address <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/pages/admin/index.astro>]]
+@::view:layout :: [
+  :layout :layouts:admin
+]
+
+@::view:components :: [
+  :header [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminHeader.astro>]
+  :auth [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminAuthPanel.astro>]
+  :cms [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminCmsPanel.astro>]
+  :footer [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/Admin/AdminFooter.astro>]
+]
+
+@::controller:hooks :: [
+  clerk:mountSignIn []
+  clerk:mountUserButton []
+  gateway:health []
+  theme:sync []
+  cms:publish []
+]
+
+@::model:slots :: [:header :auth :cms :footer]
+
+@::view :: [
+  :header [
+    :avatar
+    :title <::text Dr. Kait Whitcomb, LLC>
+    :subtitle <::text Your Admin Signin>
+    :description <::text drkaitwhitcomb.com>
+    :status <::pattern secured|lockdown|offline>
+    :theme:toggle
+  ]
+  :auth [
+    :provider ::clerk_signin_widget
+    :fallback <::text Lockdown notice without gateway button when key is missing>
+  ]
+  :cms [
+    :user_button ::clerk_user_button
+    :form [:siteName :tagline :contactEmail :announcement]
+    :submit <::text Publish Changes via Cases CMS>
+  ]
+  :footer [
+    :back_link <::text drkaitwhitcomb.com>
+    :brand_indicator [:light :dark]
+  ]
+]

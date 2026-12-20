@@ -1,126 +1,63 @@
 ---
-import { createHash } from "node:crypto";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getAdminConfig } from "@/admin";
-import pkg from "../../package.json";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
 
 const admin = getAdminConfig();
-const portalKey =
-  import.meta.env.PUBLIC_ADMIN_PORTAL_KEY ||
-  (typeof process !== "undefined" ? process.env.PUBLIC_ADMIN_PORTAL_KEY : "") ||
-  "";
-const portalKeyHash = portalKey
-  ? createHash("sha256").update(portalKey).digest("hex")
-  : "";
+const {
+  title = `${admin.title} Sign-in · Dr. Kait Whitcomb, LLC`,
+  description = "Protected gateway to the Dr. Kait Whitcomb content & case management system.",
+} = Astro.props;
 ---
 
-<BaseLayout title={`${admin.title} Portal`} noIndex={true}>
-  <main class="min-h-screen flex flex-col items-center justify-center p-6">
-    <section class="max-w-md w-full border border-neutral-300 dark:border-neutral-700 rounded-lg p-6 space-y-5 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md shadow-sm">
-      <div class="space-y-1 text-center">
-        <p class="text-xs uppercase tracking-widest text-neutral-500">Protected Route</p>
-        <h1 class="text-2xl font-medium">Admin CMS Portal</h1>
-        <p class="text-sm text-neutral-600 dark:text-neutral-300">
-          Connects to the standalone serverless Pageel CMS for this site.
-        </p>
-      </div>
-
-      {portalKeyHash ? (
-        <form id="portal-gate" class="space-y-3">
-          <label class="block text-xs text-neutral-600 dark:text-neutral-300" for="portal-key">
-            Portal Access Key
-          </label>
-          <input
-            id="portal-key"
-            type="password"
-            required
-            autocomplete="current-password"
-            placeholder="Enter portal access key"
-            class="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-700 rounded bg-transparent focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
-          />
-          <p id="portal-error" class="text-xs text-red-600 hidden">
-            Invalid portal access key.
-          </p>
-          <button
-            type="submit"
-            class="w-full px-4 py-2.5 text-sm border border-black dark:border-white rounded hover:opacity-80 transition-opacity cursor-pointer"
-          >
-            Unlock &amp; Open CMS
-          </button>
-        </form>
-      ) : (
-        <div class="space-y-3 text-center">
-          <a
-            id="portal-launch"
-            href={admin.cmsUrl}
-            rel="noopener noreferrer"
-            referrerpolicy="no-referrer"
-            class="inline-block w-full px-5 py-2.5 text-sm border border-black dark:border-white rounded hover:opacity-80 transition-opacity"
-          >
-            Launch Pageel CMS &rarr;
-          </a>
-          <p class="text-xs text-neutral-500">
-            Authentication is enforced on the CMS server.
-          </p>
-        </div>
-      )}
-    </section>
-  </main>
-
-  <aside
-    aria-label="Admin route version and connection security"
-    class="fixed bottom-3 right-3 z-40 flex items-center gap-2 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white/90 dark:bg-neutral-900/90 px-3 py-1.5 text-[11px] shadow-sm backdrop-blur-md"
-  >
-    <span class="inline-flex items-center gap-1.5">
-      <span id="portal-sec-dot" class="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
-      <span id="portal-sec-label">
-        {portalKeyHash ? "SHA-256 Gate · Server Auth" : "HTTPS · Server Auth"}
-      </span>
-    </span>
-    <span class="text-neutral-400" aria-hidden="true">|</span>
-    <span class="font-medium">{admin.route} · v{pkg.version}</span>
-  </aside>
-
-  <script is:inline>
-    (function () {
-      const dot = document.getElementById("portal-sec-dot");
-      const label = document.getElementById("portal-sec-label");
-      if (!dot || !label) return;
-      if (window.location.protocol !== "https:") {
-        dot.className = "h-2 w-2 rounded-full bg-amber-500";
-      }
-    })();
-  </script>
-
-  {portalKeyHash && (
-    <script is:inline define:vars={{ cmsUrl: admin.cmsUrl, portalKeyHash }}>
-      (function () {
-        const form = document.getElementById("portal-gate");
-        const input = document.getElementById("portal-key");
-        const errEl = document.getElementById("portal-error");
-        if (!form || !input) return;
-
-        async function sha256Hex(value) {
-          const data = new TextEncoder().encode(value);
-          const digest = await crypto.subtle.digest("SHA-256", data);
-          return Array.from(new Uint8Array(digest))
-            .map((b) => b.toString(16).padStart(2, "0"))
-            .join("");
-        }
-
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          errEl?.classList.add("hidden");
-          const hash = await sha256Hex(input.value);
-          if (hash === portalKeyHash) {
-            window.location.assign(cmsUrl);
-          } else {
-            errEl?.classList.remove("hidden");
-            input.value = "";
-            input.focus();
-          }
-        });
-      })();
-    </script>
-  )}
+<BaseLayout title={title} description={description} noIndex={true}>
+  <div class="admin-surface min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:px-6 transition-colors duration-200">
+    <slot />
+  </div>
 </BaseLayout>
+
+<style is:global>
+  .admin-surface input,
+  .admin-surface textarea,
+  .admin-surface select,
+  .admin-surface code,
+  .admin-surface .cl-rootBox input,
+  .admin-surface .cl-rootBox textarea,
+  .admin-surface .cl-formFieldInput {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+  }
+
+  .admin-surface .cl-rootBox {
+    width: 100%;
+  }
+
+  .admin-surface .cl-cardBox {
+    width: 100%;
+    box-shadow: none !important;
+  }
+
+  .admin-surface {
+    background-color: #ffffff;
+    color: #111111;
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(0, 0, 0, 0.04),
+      transparent 70%
+    );
+  }
+
+  html.dark .admin-surface {
+    background-color: #252525;
+    color: #f5f5f5;
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(255, 255, 255, 0.06),
+      transparent 70%
+    );
+  }
+</style>

@@ -1,0 +1,11 @@
+@Namespace[spec:routes:routes]
+
+[#route admin
+  [:targets [/admin /admin/signin]]
+  [:version <::semver 2.2.0>]
+  [:pattern <::path /admin>]
+  [:intent <::info Gated, secured route for Clerk-authenticated sign-in and Cases CMS gateway.>]]
+@::view :: [
+  :signin
+  :container
+]

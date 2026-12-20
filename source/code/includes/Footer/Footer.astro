@@ -24,8 +24,12 @@ const { copyright, tag, phoneNumber, emailAddress, links } = Astro.props;
 ---
 
 <FooterContainer>
-  {copyright && <FooterCopyright {...copyright} />}
-  {tag && <FooterAgencyTag {...tag} />}
+  {(copyright || tag) && (
+    <div class="inline-flex items-center gap-2 relative z-50 shrink-0">
+      {tag && <FooterAgencyTag {...tag} />}
+      {copyright && <FooterCopyright {...copyright} />}
+    </div>
+  )}
   {phoneNumber && <FooterPhoneNumber {...phoneNumber} />}
   {emailAddress && <FooterEmailAddress {...emailAddress} />}
   {links && <FooterLinks {...links} />}

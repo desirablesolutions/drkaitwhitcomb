@@ -1,0 +1,17 @@
+@Namespace[spec:layouts:layouts]
+
+[#layout admin
+  [:intent <::info Dedicated, theme-aware authentication and CMS gateway layout for /admin.>]
+  [:code [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/layouts/AdminLayout.astro>]]]
+
+[#layout base
+  [:intent <::info Root HTML shell with theme tokens, Avenir font, and Astro View Transitions.>]
+  [:code [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/layouts/BaseLayout.astro>]]]
+
+[#layout page
+  [:intent <::info Standard content page layout composing Header, main slot, and Footer.>]
+  [:code [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/layouts/PageLayout.astro>]]]
+
+[#layout application
+  [:intent <::info Full-viewport application layout wrapper.>]
+  [:code [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/layouts/ApplicationLayout.astro>]]]

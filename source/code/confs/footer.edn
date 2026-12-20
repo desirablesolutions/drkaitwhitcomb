@@ -4,7 +4,7 @@
                  {:name "About" :url "/about"}
                  {:name "Services" :url "/services"}
                  {:name "Contact" :url "/contact"}]}
- :tag {:tag {:image {:src "https://storage.ko-fi.com/cdn/useruploads/4a30523b-678b-4e1b-a85b-cb794cd29439.png"
-                     :url "https://ko-fi.com/whoisarepo"}}}
+ :tag {:tag {:image {:src "/assets/icons/desirablesolutions/desirablesolutions.dark.png"
+                     :url "https://desirable.solutions"}}}
  :phoneNumber {:phoneNumber "(407)-493-2238"}
  :emailAddress {:emailAddress "therapy@drkaitwhitcomb.com"}}

@@ -1,0 +1,39 @@
+---
+export interface Props {
+  clerkConfigured: boolean;
+}
+
+const { clerkConfigured } = Astro.props;
+---
+
+<section
+  id="signin-view"
+  aria-label="Clerk Sign-in"
+  class="flex flex-col items-center justify-center"
+>
+  {clerkConfigured ? (
+    <div class="w-full flex flex-col items-center gap-3">
+      <div id="clerk-signin-mount" class="w-full flex justify-center min-h-[320px] items-center">
+        <p id="clerk-loading" class="text-xs text-neutral-500 dark:text-neutral-400">
+          Loading secured Clerk sign-in...
+        </p>
+      </div>
+      <p
+        id="clerk-error"
+        class="hidden w-full text-xs rounded-xl px-3.5 py-2.5 border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300"
+      ></p>
+    </div>
+  ) : (
+    <div class="w-full rounded-2xl border border-black/10 dark:border-white/12 bg-white/90 dark:bg-neutral-900/80 backdrop-blur-md p-6 sm:p-8 shadow-sm space-y-2.5 text-center">
+      <p class="text-[11px] uppercase tracking-widest text-amber-600 dark:text-amber-400">
+        Lockdown · Clerk Not Configured
+      </p>
+      <h2 class="text-lg text-black dark:text-white">
+        Sign-in is temporarily unavailable
+      </h2>
+      <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
+        This build is missing <code>PUBLIC_CLERK_PUBLISHABLE_KEY</code>. Configure Clerk to enable secured sign-in.
+      </p>
+    </div>
+  )}
+</section>

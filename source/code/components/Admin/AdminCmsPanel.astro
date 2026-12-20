@@ -1,0 +1,113 @@
+---
+export interface Props {
+  caseId: string;
+  tenantSlug: string;
+  cmsUrl: string;
+  siteName: string;
+  tagline: string;
+  contactEmail: string;
+  announcement: string;
+}
+
+const {
+  caseId,
+  tenantSlug,
+  cmsUrl,
+  siteName,
+  tagline,
+  contactEmail,
+  announcement,
+} = Astro.props;
+---
+
+<section
+  id="cms-view"
+  aria-labelledby="cms-heading"
+  class="hidden rounded-2xl border border-black/10 dark:border-white/12 bg-white/90 dark:bg-neutral-900/80 backdrop-blur-md p-6 sm:p-8 shadow-sm space-y-5"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/10 dark:border-white/10">
+    <div class="flex items-center gap-3">
+      <div id="clerk-user-button"></div>
+      <div>
+        <p id="session-user" class="text-sm text-black dark:text-white">Authenticated</p>
+        <p id="session-meta" class="text-[11px] text-neutral-500 dark:text-neutral-400">
+          Clerk session active
+        </p>
+      </div>
+    </div>
+    <button
+      id="signout-btn"
+      type="button"
+      class="px-3 py-1.5 rounded-lg border border-black/15 dark:border-white/20 text-xs hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
+    >
+      Sign out
+    </button>
+  </div>
+
+  <div class="space-y-1">
+    <p class="text-[11px] uppercase tracking-widest text-neutral-500">
+      Case {caseId} · {tenantSlug}
+    </p>
+    <h2 id="cms-heading" class="text-xl text-black dark:text-white">Site CMS</h2>
+    <p class="text-xs text-neutral-500 dark:text-neutral-400">
+      Publishes verified commits through{" "}
+      <a
+        href={`${cmsUrl}/cases/${tenantSlug}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline"
+      >
+        cases.desirable.solutions
+      </a>.
+    </p>
+  </div>
+
+  <form id="cms-form" class="space-y-3.5">
+    <div class="space-y-1">
+      <label for="siteName" class="block text-xs text-neutral-700 dark:text-neutral-300">Site Title</label>
+      <input
+        id="siteName"
+        name="siteName"
+        value={siteName}
+        class="w-full px-3 py-2 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-neutral-950/60 text-sm"
+      />
+    </div>
+    <div class="space-y-1">
+      <label for="tagline" class="block text-xs text-neutral-700 dark:text-neutral-300">Practice Tagline</label>
+      <input
+        id="tagline"
+        name="tagline"
+        value={tagline}
+        class="w-full px-3 py-2 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-neutral-950/60 text-sm"
+      />
+    </div>
+    <div class="space-y-1">
+      <label for="contactEmail" class="block text-xs text-neutral-700 dark:text-neutral-300">Contact Email</label>
+      <input
+        id="contactEmail"
+        name="contactEmail"
+        type="email"
+        value={contactEmail}
+        class="w-full px-3 py-2 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-neutral-950/60 text-sm"
+      />
+    </div>
+    <div class="space-y-1">
+      <label for="announcement" class="block text-xs text-neutral-700 dark:text-neutral-300">Availability Banner</label>
+      <input
+        id="announcement"
+        name="announcement"
+        value={announcement}
+        class="w-full px-3 py-2 rounded-xl border border-black/15 dark:border-white/20 bg-white dark:bg-neutral-950/60 text-sm"
+      />
+    </div>
+
+    <button
+      type="submit"
+      class="w-full min-h-[42px] px-4 rounded-xl bg-black dark:bg-white text-white dark:text-black text-sm hover:opacity-85 transition-opacity cursor-pointer"
+    >
+      Publish Changes via Cases CMS
+    </button>
+
+    <p id="cms-status" class="hidden text-xs rounded-xl px-3.5 py-2.5 border"></p>
+  </form>
+</section>

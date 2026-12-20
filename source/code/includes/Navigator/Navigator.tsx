@@ -93,17 +93,26 @@ export default function Navigator({ actions: propActions }: Props) {
     applyTheme(initial);
   }, []);
 
-  // Initialize vertical position on mount; persist across sessions
+  // Initialize vertical position on mount: default to center-right (half viewport height minus button radius)
   useEffect(() => {
-    const saved = typeof window !== "undefined" ? Number(localStorage.getItem("navigator:yTop")) : NaN;
-    const initialTop = Number.isFinite(saved) ? saved : (typeof window !== "undefined" ? Math.max(16, window.innerHeight - 200) : 300);
+    const STORAGE_POS_KEY = "navigator:yTop:v2";
+    const savedRaw = typeof window !== "undefined" ? localStorage.getItem(STORAGE_POS_KEY) : null;
+    const saved = savedRaw != null ? Number(savedRaw) : NaN;
+    const centerTop = typeof window !== "undefined" ? Math.round((window.innerHeight - 56) / 2) : 300;
+    const initialTop = Number.isFinite(saved) ? clampTop(saved) : clampTop(centerTop);
     setTop(initialTop);
+
+    const handleResize = () => {
+      setTop((prev) => (prev == null ? clampTop(Math.round((window.innerHeight - 56) / 2)) : clampTop(prev)));
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   // Persist top when it changes
   useEffect(() => {
     if (top != null && typeof window !== "undefined") {
-      localStorage.setItem("navigator:yTop", String(top));
+      localStorage.setItem("navigator:yTop:v2", String(top));
     }
   }, [top]);
 
@@ -173,10 +182,12 @@ export default function Navigator({ actions: propActions }: Props) {
     window.addEventListener("pointercancel", end);
   };
 
+  if (top == null) return null;
+
   return (
     <NavigatorContainer
       ref={containerRef}
-      style={{ top: top ?? undefined }}
+      style={{ top }}
       onMouseEnter={openMenu}
       onMouseLeave={scheduleClose}
       aria-label="Navigator speed dial"
