@@ -17,7 +17,7 @@ const cmsUrl = (
   "https://cases.desirable.solutions"
 ).replace(/\/+$/, "");
 
-const targetUrl = `${cmsUrl}/cases/${bundle.tenantSlug}`;
+const targetUrl = `${cmsUrl}/auth?redirect=${encodeURIComponent(`/cases/${bundle.tenantSlug}`)}`;
 ---
 
 <AdminLayout

@@ -1,0 +1,231 @@
+---
+export interface Props {
+  value: string;
+  label: string;
+  copyValue?: string;
+}
+
+const { value, label, copyValue = value } = Astro.props;
+---
+
+<button
+  type="button"
+  data-copy-field
+  data-copy-value={copyValue}
+  data-copy-label={label}
+  data-copy-state="idle"
+  title={`Click to copy ${label}: ${value}`}
+  aria-label={`Copy ${label} ${value}`}
+  class="m-2 text-black dark:text-white text-md sm:text-center cursor-pointer touch-manipulation underline-offset-4 decoration-black/40 dark:decoration-white/40 hover:underline focus:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-black/25 dark:focus-visible:ring-white/30 rounded-sm transition-opacity hover:opacity-80"
+>
+  {value}
+</button>
+
+<style is:global>
+  @keyframes dsCopyToastIn {
+    0% {
+      opacity: 0;
+      transform: translateY(6px) scale(0.93);
+      border-radius: 24px 16px 20px 14px;
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      border-radius: 18px;
+    }
+  }
+
+  @keyframes dsCopyToastOut {
+    0% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(4px) scale(0.95);
+    }
+  }
+
+  .ds-copy-sonner {
+    position: fixed;
+    z-index: 120;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.94);
+    color: #111111;
+    font-size: 0.75rem;
+    line-height: 1;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    overflow: hidden;
+    pointer-events: none;
+    animation: dsCopyToastIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    max-width: calc(100vw - 24px);
+    white-space: nowrap;
+  }
+
+  html.dark .ds-copy-sonner {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(23, 23, 23, 0.94);
+    color: #f5f5f5;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .ds-copy-sonner[data-tone="error"] {
+    border-color: rgba(220, 38, 38, 0.35);
+  }
+
+  .ds-copy-sonner.is-leaving {
+    animation: dsCopyToastOut 160ms ease-in forwards;
+  }
+
+  .ds-copy-sonner__shine {
+    position: absolute;
+    inset: -20% 0;
+    width: 55%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.65) 50%,
+      transparent 100%
+    );
+    animation: dsLiquidShineLoop 6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-copy-sonner,
+    .ds-copy-sonner.is-leaving,
+    .ds-copy-sonner__shine {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    // Reusable copy-to-clipboard state machine singleton
+    // States: idle -> copying -> copied | error -> idle
+    if (window.__dsCopyMachine) return;
+
+    const PAD = 12;
+    const GAP = 10;
+    let activeToast = null;
+    let dismissTimer = null;
+
+    const clearToast = () => {
+      if (dismissTimer) {
+        clearTimeout(dismissTimer);
+        dismissTimer = null;
+      }
+      if (activeToast) {
+        activeToast.remove();
+        activeToast = null;
+      }
+    };
+
+    const showSonner = (anchor, message, tone = "ok") => {
+      clearToast();
+      const toast = document.createElement("div");
+      toast.className = "ds-copy-sonner";
+      toast.setAttribute("data-tone", tone);
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+
+      const iconColor = tone === "error" ? "#ef4444" : "#10b981";
+      const iconPath =
+        tone === "error"
+          ? '<circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>'
+          : '<polyline points="20 6 9 17 4 12"></polyline>';
+
+      toast.innerHTML =
+        '<span class="ds-copy-sonner__shine" aria-hidden="true"></span>' +
+        `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="${iconColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:relative;z-index:1;flex-shrink:0" aria-hidden="true">${iconPath}</svg>` +
+        `<span style="position:relative;z-index:1">${message}</span>`;
+
+      document.body.appendChild(toast);
+      activeToast = toast;
+
+      const rect = anchor.getBoundingClientRect();
+      const tRect = toast.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - tRect.width / 2;
+      if (left + tRect.width + PAD > window.innerWidth) {
+        left = window.innerWidth - tRect.width - PAD;
+      }
+      if (left < PAD) left = PAD;
+
+      let top = rect.top - tRect.height - GAP;
+      if (top < PAD) {
+        top = Math.min(window.innerHeight - tRect.height - PAD, rect.bottom + GAP);
+      }
+
+      toast.style.left = `${Math.round(left)}px`;
+      toast.style.top = `${Math.round(top)}px`;
+
+      dismissTimer = setTimeout(() => {
+        if (activeToast !== toast) return;
+        toast.classList.add("is-leaving");
+        setTimeout(() => {
+          if (activeToast === toast) clearToast();
+        }, 180);
+      }, 1600);
+    };
+
+    const writeClipboard = async (value) => {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        return;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      if (!ok) throw new Error("execCommand copy failed");
+    };
+
+    const transition = (el, nextState) => {
+      el.setAttribute("data-copy-state", nextState);
+    };
+
+    const copy = async (anchor, value, label = "text") => {
+      if (!value || anchor.getAttribute("data-copy-state") === "copying") return;
+      transition(anchor, "copying");
+      try {
+        await writeClipboard(value);
+        transition(anchor, "copied");
+        showSonner(anchor, `Copied ${label}`, "ok");
+      } catch {
+        transition(anchor, "error");
+        showSonner(anchor, `Could not copy ${label}`, "error");
+      } finally {
+        setTimeout(() => {
+          if (anchor.isConnected) transition(anchor, "idle");
+        }, 650);
+      }
+    };
+
+    window.__dsCopyMachine = { copy, clearToast };
+
+    // Delegated listener survives Astro View Transitions cleanly
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest?.("[data-copy-field]");
+      if (!btn) return;
+      const val = btn.getAttribute("data-copy-value") || "";
+      const label = btn.getAttribute("data-copy-label") || "text";
+      copy(btn, val, label);
+    });
+
+    document.addEventListener("astro:before-swap", clearToast);
+  })();
+</script>

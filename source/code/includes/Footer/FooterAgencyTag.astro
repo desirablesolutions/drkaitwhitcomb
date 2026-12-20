@@ -14,8 +14,8 @@ const targetUrl = "https://desirable.solutions";
 <span class="ds-agency-wrap relative z-50 inline-flex items-center align-middle" data-ds-agency>
   <button
     type="button"
-    class="ds-liquid-btn relative inline-flex h-6 w-6 items-center justify-center overflow-hidden rounded-full border border-black/15 bg-white/70 shadow-xs backdrop-blur-md transition-transform duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/20 dark:bg-white/10 dark:focus-visible:ring-white/40 cursor-pointer"
-    aria-haspopup="true"
+    class="ds-liquid-btn relative inline-flex h-6 w-6 items-center justify-center overflow-hidden rounded-full border border-black/15 bg-white/75 shadow-xs backdrop-blur-md transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/20 dark:bg-white/10 dark:focus-visible:ring-white/40 cursor-pointer touch-manipulation"
+    aria-haspopup="menu"
     aria-expanded="false"
     aria-label="Built by Desirable Solutions — Learn more"
     title="Built by Desirable Solutions"
@@ -23,26 +23,28 @@ const targetUrl = "https://desirable.solutions";
   >
     <span class="ds-liquid-shine pointer-events-none" aria-hidden="true"></span>
     <img
-      class="relative z-10 h-3.5 w-3.5 object-contain block dark:hidden"
+      class="pointer-events-none relative z-10 h-3.5 w-3.5 object-contain block dark:hidden"
       src="/assets/icons/desirablesolutions/desirablesolutions.dark.png"
       alt="Desirable Solutions"
       loading="lazy"
     />
     <img
-      class="relative z-10 h-3.5 w-3.5 object-contain hidden dark:block"
+      class="pointer-events-none relative z-10 h-3.5 w-3.5 object-contain hidden dark:block"
       src="/assets/icons/desirablesolutions/desirablesolutions.png"
       alt="Desirable Solutions"
       loading="lazy"
     />
     <span
-      class="absolute bottom-0 right-0 z-20 h-1.5 w-1.5 rounded-full bg-emerald-500 ring-1 ring-white dark:ring-[#252525]"
+      class="pointer-events-none absolute bottom-0 right-0 z-20 h-1.5 w-1.5 rounded-full bg-emerald-500 ring-1 ring-white dark:ring-[#252525]"
       aria-hidden="true"
     ></span>
   </button>
 
   <div
-    class="ds-blob-dropdown fixed z-[100] hidden min-w-[168px] max-w-[calc(100vw-24px)] origin-bottom-left items-center gap-2 rounded-[18px] border border-black/12 bg-white/95 px-3 py-2 text-xs text-black shadow-lg backdrop-blur-xl dark:border-white/18 dark:bg-neutral-900/95 dark:text-white"
+    class="ds-blob-dropdown fixed z-[110] min-w-[168px] max-w-[calc(100vw-24px)] items-center gap-2 rounded-[18px] border border-black/12 bg-white/95 px-3 py-2 text-xs text-black shadow-lg backdrop-blur-xl dark:border-white/18 dark:bg-neutral-900/95 dark:text-white"
     role="menu"
+    data-state="closed"
+    aria-hidden="true"
     data-ds-agency-menu
   >
     <span class="ds-liquid-shine ds-liquid-shine--soft pointer-events-none" aria-hidden="true"></span>
@@ -51,16 +53,16 @@ const targetUrl = "https://desirable.solutions";
       target="_blank"
       rel="noopener noreferrer"
       role="menuitem"
-      class="relative z-10 inline-flex w-full items-center gap-2 whitespace-nowrap hover:opacity-75 transition-opacity"
+      class="relative z-10 inline-flex w-full items-center gap-2 whitespace-nowrap hover:underline underline-offset-4 transition-opacity touch-manipulation"
     >
       <img
-        class="h-3.5 w-3.5 object-contain block dark:hidden shrink-0"
+        class="pointer-events-none h-3.5 w-3.5 object-contain block dark:hidden shrink-0"
         src="/assets/icons/desirablesolutions/desirablesolutions.dark.png"
         alt=""
         aria-hidden="true"
       />
       <img
-        class="h-3.5 w-3.5 object-contain hidden dark:block shrink-0"
+        class="pointer-events-none h-3.5 w-3.5 object-contain hidden dark:block shrink-0"
         src="/assets/icons/desirablesolutions/desirablesolutions.png"
         alt=""
         aria-hidden="true"
@@ -71,7 +73,7 @@ const targetUrl = "https://desirable.solutions";
   </div>
 </span>
 
-<style>
+<style is:global>
   @keyframes dsLiquidShineLoop {
     0% {
       transform: translateX(-140%) skewX(-22deg);
@@ -90,19 +92,6 @@ const targetUrl = "https://desirable.solutions";
     }
   }
 
-  @keyframes dsBlobReveal {
-    0% {
-      opacity: 0;
-      transform: translateY(6px) scale(0.92);
-      border-radius: 26px 16px 22px 14px;
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      border-radius: 18px;
-    }
-  }
-
   .ds-liquid-shine {
     position: absolute;
     inset: -20% 0;
@@ -114,6 +103,7 @@ const targetUrl = "https://desirable.solutions";
       transparent 100%
     );
     animation: dsLiquidShineLoop 7.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    pointer-events: none;
   }
 
   .ds-liquid-shine--soft {
@@ -121,92 +111,148 @@ const targetUrl = "https://desirable.solutions";
     animation-duration: 9s;
   }
 
-  .ds-blob-dropdown.is-open {
+  .ds-blob-dropdown {
     display: inline-flex;
-    animation: dsBlobReveal 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     overflow: hidden;
+    top: -9999px;
+    left: -9999px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px) scale(0.94);
+    transform-origin: bottom left;
+    transition:
+      opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0ms linear 160ms;
+    will-change: opacity, transform;
+  }
+
+  .ds-blob-dropdown[data-state="open"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0ms linear 0ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ds-liquid-shine,
-    .ds-blob-dropdown.is-open {
-      animation: none;
+    .ds-blob-dropdown {
+      animation: none !important;
+      transition: none !important;
     }
   }
 </style>
 
 <script is:inline>
   (function () {
+    // Singleton delegated controller survives Astro View Transitions cleanly
+    if (window.__dsAgencyMenuInit) return;
+    window.__dsAgencyMenuInit = true;
+
     const PAD = 12;
     const GAP = 8;
+    let active = null; // { wrap, btn, menu }
 
-    document.querySelectorAll("[data-ds-agency]").forEach((wrap) => {
-      if (wrap.dataset.bound === "1") return;
-      wrap.dataset.bound = "1";
-      const btn = wrap.querySelector("[data-ds-agency-toggle]");
-      const menu = wrap.querySelector("[data-ds-agency-menu]");
-      if (!btn || !menu) return;
+    const position = (btn, menu) => {
+      const btnRect = btn.getBoundingClientRect();
+      const menuRect = menu.getBoundingClientRect();
+      const w = menuRect.width || 168;
+      const h = menuRect.height || 36;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
 
-      const positionMenu = () => {
-        if (!menu.classList.contains("is-open")) return;
-        const btnRect = btn.getBoundingClientRect();
-        const menuRect = menu.getBoundingClientRect();
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
+      let left = btnRect.left;
+      if (left + w + PAD > vw) left = vw - w - PAD;
+      if (left < PAD) left = PAD;
 
-        // Horizontal: align with button's left edge, clamped inside viewport
-        let left = btnRect.left;
-        if (left + menuRect.width + PAD > vw) {
-          left = vw - menuRect.width - PAD;
-        }
-        if (left < PAD) left = PAD;
+      let top = btnRect.top - h - GAP;
+      if (top < PAD) {
+        top = Math.min(vh - h - PAD, btnRect.bottom + GAP);
+        menu.style.transformOrigin = "top left";
+      } else {
+        menu.style.transformOrigin = "bottom left";
+      }
+      if (top < PAD) top = PAD;
 
-        // Vertical: prefer above button; flip below if insufficient room above
-        let top = btnRect.top - menuRect.height - GAP;
-        if (top < PAD) {
-          top = Math.min(vh - menuRect.height - PAD, btnRect.bottom + GAP);
-          menu.style.transformOrigin = "top left";
-        } else {
-          menu.style.transformOrigin = "bottom left";
-        }
-        if (top < PAD) top = PAD;
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(top)}px`;
+    };
 
-        menu.style.left = `${Math.round(left)}px`;
-        menu.style.top = `${Math.round(top)}px`;
-      };
+    const closeActive = () => {
+      if (!active) return;
+      active.menu.setAttribute("data-state", "closed");
+      active.menu.setAttribute("aria-hidden", "true");
+      active.btn.setAttribute("aria-expanded", "false");
+      active = null;
+    };
 
-      const close = () => {
-        menu.classList.remove("is-open");
-        btn.setAttribute("aria-expanded", "false");
-      };
+    const openFor = (btn) => {
+      const wrap = btn.closest("[data-ds-agency]");
+      if (!wrap) return;
+      const menu = wrap.querySelector("[data-ds-agency-menu]") || (active && active.wrap === wrap ? active.menu : null);
+      if (!menu) return;
 
-      btn.addEventListener("click", (e) => {
+      if (active && active.btn === btn) {
+        closeActive();
+        return;
+      }
+      closeActive();
+
+      if (menu.parentElement !== document.body) {
+        document.body.appendChild(menu);
+      }
+      // Measure & place synchronously BEFORE revealing to prevent any (0,0) jump
+      position(btn, menu);
+      menu.setAttribute("aria-hidden", "false");
+      menu.setAttribute("data-state", "open");
+      btn.setAttribute("aria-expanded", "true");
+      active = { wrap, btn, menu };
+    };
+
+    // Single delegated click listener (instant, reliable for mouse, touch, keyboard)
+    document.addEventListener("click", (e) => {
+      const toggle = e.target.closest?.("[data-ds-agency-toggle]");
+      if (toggle) {
+        e.preventDefault();
         e.stopPropagation();
-        const open = menu.classList.toggle("is-open");
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
-        if (open) {
-          // Portal to body so ancestor backdrop-filter/overflow never clips it
-          if (menu.parentElement !== document.body) {
-            document.body.appendChild(menu);
-          }
-          requestAnimationFrame(positionMenu);
-        }
-      });
+        openFor(toggle);
+        return;
+      }
+      if (active && !active.menu.contains(e.target) && !active.wrap.contains(e.target)) {
+        closeActive();
+      }
+    });
 
-      window.addEventListener("resize", positionMenu, { passive: true });
-      window.addEventListener("scroll", positionMenu, { passive: true });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeActive();
+    });
 
-      document.addEventListener("click", (e) => {
-        if (!wrap.contains(e.target) && !menu.contains(e.target)) close();
-      });
+    window.addEventListener(
+      "resize",
+      () => {
+        if (active) position(active.btn, active.menu);
+      },
+      { passive: true }
+    );
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") close();
-      });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (active) position(active.btn, active.menu);
+      },
+      { passive: true }
+    );
 
-      document.addEventListener("astro:before-swap", () => {
-        if (menu.parentElement === document.body) menu.remove();
-      });
+    document.addEventListener("astro:before-swap", () => {
+      if (active?.menu?.parentElement === document.body) {
+        active.menu.remove();
+      }
+      active = null;
     });
   })();
 </script>
