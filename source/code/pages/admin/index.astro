@@ -43,7 +43,6 @@ const targetUrl = `${cmsUrl}/auth?redirect=${encodeURIComponent(`/cases/${bundle
       const tagDot = document.getElementById("gateway-status-dot");
       const tagText = document.getElementById("gateway-status-text");
       const themeToggle = document.getElementById("theme-toggle");
-      const themeLabel = document.getElementById("theme-toggle-label");
 
       function isDarkMode() {
         return document.documentElement.classList.contains("dark");
@@ -55,7 +54,6 @@ const targetUrl = `${cmsUrl}/auth?redirect=${encodeURIComponent(`/cases/${bundle
         try {
           localStorage.setItem("theme", dark ? "dark" : "light");
         } catch {}
-        if (themeLabel) themeLabel.textContent = dark ? "Light" : "Dark";
       }
 
       let storedTheme = null;

@@ -1,12 +1,11 @@
-export default function BrandingSVG() {
+export default function BrandingSVG({ className = "w-full h-full block" }: { className?: string }) {
     return (
         <svg
   xmlns="http://www.w3.org/2000/svg"
   xmlnsXlink="http://www.w3.org/1999/xlink"
-  width={500}
+  className={className}
   zoomAndPan="magnify"
   viewBox="0 0 375 374.999991"
-  height={500}
   preserveAspectRatio="xMidYMid meet"
 
 >

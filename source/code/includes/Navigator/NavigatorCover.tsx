@@ -1,6 +1,6 @@
 import BrandingSVG from "@/components/SVG/BrandingSVG";
 
-const styles = "flex shadow-black shadow-sm ease-in-out items-center justify-center text-white bg-[#C3CFBD] rounded-full p-1 w-14 h-14 hover:bg-black focus:ring-4 focus:ring-black focus:outline-none cursor-grab active:cursor-grabbing";
+const styles = "flex shadow-black/40 shadow-sm ease-in-out items-center justify-center text-white bg-[#C3CFBD] rounded-full p-0 w-11 h-11 overflow-hidden hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-black/40 cursor-grab active:cursor-grabbing";
 
 export function NavigatorCover(
   {
@@ -19,7 +19,9 @@ export function NavigatorCover(
       title={title}
       draggable={false}
     >
-      <BrandingSVG />
+      <span className="pointer-events-none flex h-7 w-7 items-center justify-center">
+        <BrandingSVG className="h-full w-full block" />
+      </span>
     </button>
   );
 }

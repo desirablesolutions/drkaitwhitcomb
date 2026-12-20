@@ -9,7 +9,12 @@ export interface Props {
 }
 
 type ThemeMode = "dark" | "light" | "system";
+type NavPos = { left: number; top: number };
+
 const STORAGE_KEY = "theme" as const;
+const POS_STORAGE_KEY = "navigator:pos:v3" as const;
+const NAV_SIZE = 44; // matches w-11 h-11
+const EDGE_PAD = 12;
 
 function prefersDark() {
   if (typeof window === "undefined") return false;
@@ -42,6 +47,26 @@ function effectiveIsDark(mode: ThemeMode): boolean {
   return mode === "dark" || (mode === "system" && prefersDark());
 }
 
+function clampPos(next: NavPos): NavPos {
+  if (typeof window === "undefined") return next;
+  const maxLeft = Math.max(EDGE_PAD, window.innerWidth - EDGE_PAD - NAV_SIZE);
+  const maxTop = Math.max(EDGE_PAD, window.innerHeight - EDGE_PAD - NAV_SIZE);
+  return {
+    left: Math.max(EDGE_PAD, Math.min(maxLeft, Math.round(next.left))),
+    top: Math.max(EDGE_PAD, Math.min(maxTop, Math.round(next.top))),
+  };
+}
+
+function defaultCenterRight(): NavPos {
+  if (typeof window === "undefined") return { left: 300, top: 300 };
+  const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const rightMargin = Math.round(fontSize * 4); // 4em from right edge
+  return clampPos({
+    left: window.innerWidth - rightMargin - NAV_SIZE,
+    top: (window.innerHeight - NAV_SIZE) / 2,
+  });
+}
+
 function SunIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 rounded-full h-5">
@@ -64,10 +89,19 @@ export default function Navigator({ actions: propActions }: Props) {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<ThemeMode>("system");
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [top, setTop] = useState<number | null>(null);
+  const [pos, setPos] = useState<NavPos | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const dragState = useRef<{ startY: number; startTop: number; dragging: boolean; moved: boolean }>({
+  const dragState = useRef<{
+    startX: number;
+    startY: number;
+    startLeft: number;
+    startTop: number;
+    dragging: boolean;
+    moved: boolean;
+  }>({
+    startX: 0,
     startY: 0,
+    startLeft: 0,
     startTop: 0,
     dragging: false,
     moved: false,
@@ -93,28 +127,35 @@ export default function Navigator({ actions: propActions }: Props) {
     applyTheme(initial);
   }, []);
 
-  // Initialize vertical position on mount: default to center-right (half viewport height minus button radius)
+  // Initialize free 2D position on mount; default to center-right with 4em edge margin
   useEffect(() => {
-    const STORAGE_POS_KEY = "navigator:yTop:v2";
-    const savedRaw = typeof window !== "undefined" ? localStorage.getItem(STORAGE_POS_KEY) : null;
-    const saved = savedRaw != null ? Number(savedRaw) : NaN;
-    const centerTop = typeof window !== "undefined" ? Math.round((window.innerHeight - 56) / 2) : 300;
-    const initialTop = Number.isFinite(saved) ? clampTop(saved) : clampTop(centerTop);
-    setTop(initialTop);
+    let initial: NavPos | null = null;
+    try {
+      const raw = localStorage.getItem(POS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Number.isFinite(parsed?.left) && Number.isFinite(parsed?.top)) {
+          initial = clampPos({ left: parsed.left, top: parsed.top });
+        }
+      }
+    } catch {}
+    setPos(initial ?? defaultCenterRight());
 
     const handleResize = () => {
-      setTop((prev) => (prev == null ? clampTop(Math.round((window.innerHeight - 56) / 2)) : clampTop(prev)));
+      setPos((prev) => (prev == null ? defaultCenterRight() : clampPos(prev)));
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Persist top when it changes
+  // Persist position when moved
   useEffect(() => {
-    if (top != null && typeof window !== "undefined") {
-      localStorage.setItem("navigator:yTop:v2", String(top));
+    if (pos != null && typeof window !== "undefined") {
+      try {
+        localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(pos));
+      } catch {}
     }
-  }, [top]);
+  }, [pos]);
 
   const toggleTheme = () => {
     const current = currentMode();
@@ -138,33 +179,39 @@ export default function Navigator({ actions: propActions }: Props) {
       label: isDark ? "Light" : "Dark",
       icon: isDark ? <SunIcon /> : <MoonIcon />,
       onClick: toggleTheme,
-      className: "w-12 h-12 p-0 rounded-full bg-white text-slate-900 dark:bg-neutral-900 dark:text-yellow-300 border border-gray-300 dark:border-neutral-700",
+      className:
+        "w-10 h-10 p-0 rounded-full bg-white text-slate-900 dark:bg-neutral-900 dark:text-yellow-300 border border-gray-300 dark:border-neutral-700",
     };
     return [...base, themeAction];
   }, [propActions, navigator?.actions, mode]);
 
-  // Drag: Y-axis only
-  function clampTop(value: number) {
-    if (typeof window === "undefined") return value;
-    const min = 16; // padding from top
-    const max = window.innerHeight - 16 - 56; // padding from bottom minus approx button size
-    return Math.max(min, Math.min(max, value));
-  }
-
+  // Free 2D drag (X + Y axes) clamped inside viewport
   const onCoverPointerDown = (e: React.PointerEvent) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    dragState.current = { startY: e.clientY, startTop: rect.top, dragging: true, moved: false };
+    dragState.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      startLeft: rect.left,
+      startTop: rect.top,
+      dragging: true,
+      moved: false,
+    };
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
 
     const handleMove = (ev: PointerEvent) => {
       if (!dragState.current.dragging) return;
+      const deltaX = ev.clientX - dragState.current.startX;
       const deltaY = ev.clientY - dragState.current.startY;
-      if (Math.abs(deltaY) > 4) {
+      if (Math.abs(deltaX) > 4 || Math.abs(deltaY) > 4) {
         dragState.current.moved = true;
       }
-      const nextTop = clampTop(dragState.current.startTop + deltaY);
-      setTop(nextTop);
+      setPos(
+        clampPos({
+          left: dragState.current.startLeft + deltaX,
+          top: dragState.current.startTop + deltaY,
+        }),
+      );
       ev.preventDefault();
     };
     const end = () => {
@@ -182,12 +229,12 @@ export default function Navigator({ actions: propActions }: Props) {
     window.addEventListener("pointercancel", end);
   };
 
-  if (top == null) return null;
+  if (pos == null) return null;
 
   return (
     <NavigatorContainer
       ref={containerRef}
-      style={{ top }}
+      style={{ left: pos.left, top: pos.top }}
       onMouseEnter={openMenu}
       onMouseLeave={scheduleClose}
       aria-label="Navigator speed dial"

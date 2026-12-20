@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-const baseStyles = "fixed z-50 right-[4em] select-none touch-none opacity-75 hover:opacity-100 transition-opacity duration-200";
+const baseStyles = "fixed z-50 w-11 h-11 select-none touch-none opacity-80 hover:opacity-100 transition-opacity duration-200";
 
 export const NavigatorContainer = forwardRef<HTMLDivElement, any>(
   ({ children, style, className, ...rest }, ref) => {
