@@ -1,33 +1,50 @@
 ---
+import authConf from "@/confs/auth.edn";
+
 export interface Props {
   version: string;
   agencyUrl?: string;
+  agencyName?: string;
+  agencyPrefix?: string;
+  backLabel?: string;
+  backUrl?: string;
+  iconLight?: string;
+  iconDark?: string;
 }
 
-const { version, agencyUrl = "https://desirable.solutions" } = Astro.props;
+const {
+  version,
+  agencyUrl = authConf.footer.agencyUrl,
+  agencyName = authConf.footer.agencyName,
+  agencyPrefix = authConf.footer.agencyPrefix,
+  backLabel = authConf.footer.backLabel,
+  backUrl = authConf.footer.backUrl,
+  iconLight = authConf.footer.iconLight,
+  iconDark = authConf.footer.iconDark,
+} = Astro.props;
 ---
 
 <footer class="pt-2 text-center text-[11px] text-neutral-500 dark:text-neutral-400 space-y-1.5">
   <p>
-    <a href="/" class="hover:underline">&larr; Back to drkaitwhitcomb.com</a>
+    <a href={backUrl} class="hover:underline">{backLabel}</a>
     <span class="mx-2 opacity-40">·</span>
     <span>v{version}</span>
   </p>
   <p class="inline-flex items-center justify-center gap-1.5">
     <img
-      src="/assets/icons/desirablesolutions/desirablesolutions.dark.png"
-      alt="Desirable Solutions"
+      src={iconLight}
+      alt={agencyName}
       class="w-3.5 h-3.5 object-contain block dark:hidden opacity-80"
     />
     <img
-      src="/assets/icons/desirablesolutions/desirablesolutions.png"
-      alt="Desirable Solutions"
+      src={iconDark}
+      alt={agencyName}
       class="w-3.5 h-3.5 object-contain hidden dark:block opacity-80"
     />
     <span>
-      Secured by Clerk &amp;{" "}
+      {agencyPrefix}{" "}
       <a href={agencyUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">
-        Desirable Solutions
+        {agencyName}
       </a>
     </span>
   </p>

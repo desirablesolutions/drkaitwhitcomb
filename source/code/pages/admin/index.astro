@@ -6,6 +6,7 @@ import {
   AdminFooter,
 } from "@/components/admin";
 import { getAdminConfig } from "@/admin";
+import authConf from "@/confs/auth.edn";
 import bundle from "@/content/cms-bundle.json";
 import pkg from "../../../package.json";
 
@@ -18,26 +19,28 @@ const cmsUrl = (
 ).replace(/\/+$/, "");
 
 const targetUrl = `${cmsUrl}/auth?redirect=${encodeURIComponent(`/cases/${bundle.tenantSlug}`)}`;
+const statusLabels = authConf.status;
 ---
 
 <AdminLayout
-  title="Sign-in · Dr. Kait Whitcomb, LLC"
-  description="First-party Clerk-authenticated handoff to your content and case management workspace."
+  title={authConf.page.title}
+  description={authConf.page.description}
 >
   <main class="w-full max-w-[440px] space-y-5">
     <AdminHeader
-      avatarSrc="/assets/favicons/android-chrome-192x192.png"
-      title="Dr. Kait Whitcomb, LLC"
-      subtitle="Your Admin Signin"
-      description="drkaitwhitcomb.com"
+      avatarSrc={authConf.header.avatarSrc}
+      title={authConf.header.title}
+      subtitle={authConf.header.subtitle}
+      description={authConf.header.description}
+      statusChecking={authConf.header.statusChecking}
     />
 
     <AdminAuthPanel targetUrl={targetUrl} tenantSlug={bundle.tenantSlug} />
 
-    <AdminFooter version={pkg.version} agencyUrl="https://desirable.solutions" />
+    <AdminFooter version={pkg.version} />
   </main>
 
-  <script is:inline define:vars={{ cmsUrl }}>
+  <script is:inline define:vars={{ cmsUrl, statusLabels }}>
     (function () {
       const tag = document.getElementById("gateway-status-tag");
       const tagDot = document.getElementById("gateway-status-dot");
@@ -76,7 +79,7 @@ const targetUrl = `${cmsUrl}/auth?redirect=${encodeURIComponent(`/cases/${bundle
         const [dotColor, pillColor] = map[state] || map.maintenance;
         if (tagDot) tagDot.className = `w-1.5 h-1.5 rounded-full ${dotColor}`;
         if (tag) tag.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] uppercase tracking-wider border ${pillColor}`;
-        if (tagText) tagText.textContent = state;
+        if (tagText) tagText.textContent = statusLabels[state] || state;
       }
 
       fetch(`${cmsUrl}/api/health`, { mode: "cors" })

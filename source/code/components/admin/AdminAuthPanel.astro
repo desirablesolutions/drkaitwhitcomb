@@ -1,13 +1,38 @@
 ---
+import authConf from "@/confs/auth.edn";
+
 export interface Props {
   targetUrl: string;
   tenantSlug?: string;
+  heading?: string;
+  subtitle?: string;
+  ctaLabel?: string;
+  ctaArrow?: string;
+  themeToggleLabel?: string;
+  themeToggleTitle?: string;
+  footerNote?: string;
+  authHost?: string;
+  cmsHost?: string;
 }
 
 const {
   targetUrl,
   tenantSlug = "drkaitwhitcomb",
+  heading = authConf.panel.heading,
+  subtitle = authConf.panel.subtitle,
+  ctaLabel = authConf.panel.ctaLabel,
+  ctaArrow = authConf.panel.ctaArrow,
+  themeToggleLabel = authConf.panel.themeToggleLabel,
+  themeToggleTitle = authConf.panel.themeToggleTitle,
+  footerNote = authConf.panel.footerNote,
+  authHost = authConf.panel.authHost,
+  cmsHost = authConf.panel.cmsHost,
 } = Astro.props;
+
+const renderedNote = footerNote
+  .replaceAll("{authHost}", authHost)
+  .replaceAll("{cmsHost}", cmsHost)
+  .replaceAll("{tenantSlug}", tenantSlug);
 ---
 
 <section
@@ -18,13 +43,13 @@ const {
   <div class="space-y-1.5">
     <div class="relative flex items-center justify-center">
       <h2 id="handoff-heading" class="text-2xl tracking-tight text-black dark:text-white">
-        Sign-in
+        {heading}
       </h2>
       <button
         id="theme-toggle"
         type="button"
-        aria-label="Toggle light or dark theme"
-        title="Toggle theme"
+        aria-label={themeToggleLabel}
+        title={themeToggleTitle}
         class="absolute right-0 inline-flex h-8 w-8 items-center justify-center rounded-full text-neutral-700 dark:text-neutral-300 hover:bg-black/5 dark:hover:bg-white/10 focus:outline-none transition-colors cursor-pointer touch-manipulation"
       >
         <svg
@@ -55,7 +80,7 @@ const {
       </button>
     </div>
     <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
-      Continue to your content &amp; case management system with your Clerk credentials.
+      {subtitle}
     </p>
   </div>
 
@@ -65,13 +90,11 @@ const {
     rel="noopener noreferrer"
     class="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl bg-black dark:bg-white text-white dark:text-black text-sm tracking-wide hover:opacity-85 transition-opacity"
   >
-    <span>Continue to Sign-in</span>
-    <span aria-hidden="true">&rarr;</span>
+    <span>{ctaLabel}</span>
+    <span aria-hidden="true">{ctaArrow}</span>
   </a>
 
   <p class="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-    Authentication is powered by <strong>system.desirable.solutions</strong> and runs first-party on{" "}
-    <strong>cases.desirable.solutions</strong> for <span class="font-medium">{tenantSlug}</span> — supporting
-    Google OAuth, Apple, email &amp; password, and MFA across all browsers.
+    {renderedNote}
   </p>
 </section>

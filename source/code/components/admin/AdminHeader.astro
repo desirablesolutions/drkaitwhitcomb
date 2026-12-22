@@ -1,16 +1,20 @@
 ---
+import authConf from "@/confs/auth.edn";
+
 export interface Props {
   avatarSrc?: string;
   title?: string;
   subtitle?: string;
   description?: string;
+  statusChecking?: string;
 }
 
 const {
-  avatarSrc = "/assets/favicons/android-chrome-192x192.png",
-  title = "Dr. Kait Whitcomb, LLC",
-  subtitle = "Your Admin Signin",
-  description = "drkaitwhitcomb.com",
+  avatarSrc = authConf.header.avatarSrc,
+  title = authConf.header.title,
+  subtitle = authConf.header.subtitle,
+  description = authConf.header.description,
+  statusChecking = authConf.header.statusChecking,
 } = Astro.props;
 ---
 
@@ -36,7 +40,7 @@ const {
       class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] uppercase tracking-wider border border-amber-600/25 bg-amber-500/10 text-amber-700 dark:text-amber-300"
     >
       <span class="w-1.5 h-1.5 rounded-full bg-amber-500" id="gateway-status-dot"></span>
-      <span id="gateway-status-text">checking</span>
+      <span id="gateway-status-text">{statusChecking}</span>
     </span>
   </div>
 </header>

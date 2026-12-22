@@ -1,0 +1,29 @@
+;; Auth / Sign-in screen copy, labels, and icons
+{
+  :page {:title "Sign-in · Dr. Kait Whitcomb, LLC"
+         :description "Authenticated handoff to your content and case management workspace."}
+  :header {:avatarSrc "/assets/favicons/android-chrome-192x192.png"
+           :title "Dr. Kait Whitcomb, LLC"
+           :subtitle "Your Admin Signin"
+           :description "drkaitwhitcomb.com"
+           :statusChecking "checking"}
+  :status {:secured "secured"
+           :maintenance "maintenance"
+           :offline "offline"}
+  :panel {:heading "Sign-in"
+          :subtitle "Continue to your content & case management system with your credentials."
+          :ctaLabel "Continue to Sign-in"
+          :ctaArrow "→"
+          :themeToggleLabel "Toggle light or dark theme"
+          :themeToggleTitle "Toggle theme"
+          :footerNote "Authentication is powered by {authHost} and runs first-party on {cmsHost} for {tenantSlug} — supporting Google OAuth, Apple, email & password, and MFA across all browsers."
+          :authHost "system.desirable.solutions"
+          :cmsHost "cases.desirable.solutions"}
+  :footer {:backLabel "← Back to drkaitwhitcomb.com"
+           :backUrl "/"
+           :agencyName "Desirable Solutions"
+           :agencyUrl "https://desirable.solutions"
+           :agencyPrefix "Secured by"
+           :iconLight "/assets/icons/desirablesolutions/desirablesolutions.dark.png"
+           :iconDark "/assets/icons/desirablesolutions/desirablesolutions.png"}
+}

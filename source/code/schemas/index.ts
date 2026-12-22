@@ -1,4 +1,5 @@
 import { adminGroupDescriptor, AdminConfigSchema } from "@/schemas/admin.schema";
+import { authGroupDescriptor, AuthConfigSchema } from "@/schemas/auth.schema";
 import { footerGroupDescriptor, FooterConfigSchema } from "@/schemas/footer.schema";
 import { headerGroupDescriptor, HeaderConfigSchema } from "@/schemas/header.schema";
 import { imagesGroupDescriptor, ImagesConfigSchema } from "@/schemas/images.schema";
@@ -10,6 +11,7 @@ import type { SettingGroupDescriptor } from "@/schemas/common.schema";
 
 export * from "@/schemas/common.schema";
 export * from "@/schemas/admin.schema";
+export * from "@/schemas/auth.schema";
 export * from "@/schemas/footer.schema";
 export * from "@/schemas/header.schema";
 export * from "@/schemas/images.schema";
@@ -21,6 +23,7 @@ export * from "@/schemas/pages.schema";
 
 export const configSchemas = {
   admin: AdminConfigSchema,
+  auth: AuthConfigSchema,
   footer: FooterConfigSchema,
   header: HeaderConfigSchema,
   images: ImagesConfigSchema,
@@ -34,6 +37,7 @@ export type SettingGroupId = keyof typeof configSchemas;
 
 export const settingGroupDescriptors: Record<SettingGroupId, SettingGroupDescriptor> = {
   admin: adminGroupDescriptor,
+  auth: authGroupDescriptor,
   footer: footerGroupDescriptor,
   header: headerGroupDescriptor,
   images: imagesGroupDescriptor,

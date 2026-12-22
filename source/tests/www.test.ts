@@ -36,6 +36,7 @@ describe("EDN parser & serializer", () => {
 describe("Setting groups (confs/*.edn) schema validation", () => {
   const groups: SettingGroupId[] = [
     "admin",
+    "auth",
     "footer",
     "header",
     "images",
