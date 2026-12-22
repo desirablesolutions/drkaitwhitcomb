@@ -1,0 +1,260 @@
+;; Dr. Kait Whitcomb — Canonical Site Schema (extracted from source/)
+;; Strictly grounded in actual repo files; no placeholder copy.
+{:schema-id "drkaitwhitcomb/v1"
+ :site
+ {:name "Dr. Kait Whitcomb | Licensed Psychologist"
+  :short-name "Dr. Kait Whitcomb"
+  :legal-name "Dr. Kait Whitcomb, LLC"
+  :copyright "Dr. Kait Whitcomb LLC"
+  :url "https://drkaitwhitcomb.com"
+  :locale "en"
+  :package-name "drkaitwhitcomb.web"
+  :version "2.2.0"
+  :framework :astro
+  :astro-version "^7.5.1"
+  :output :static
+  :src-dir "source/code"
+  :public-dir "source/public"
+  :output-dir "source/dist"
+  :build-command "bun run build"
+  :install-command "bun install"
+  :cms-url "https://cases.desirable.solutions"
+  :case-id "DS-2022-0701-KW"
+  :agency {:name "Desirable Solutions"
+           :url "https://desirable.solutions"
+           :badge-src "/assets/icons/desirablesolutions/desirablesolutions.dark.png"}}
+
+ :seo
+ {:site-name "Dr. Kait Whitcomb | Licensed Psychologist"
+  :og-site-name "Dr. Kait Whitcomb"
+  :site-url "https://drkaitwhitcomb.com"
+  :default-description "Individual therapy from a licensed psychologist in Oviedo, FL."
+  :head-fallback-description "Dr. Kait Whitcomb, Licensed Psychologist"
+  :locale "en"
+  :og-type "website"
+  :og-image "/assets/favicons/apple-touch-icon.png"
+  :twitter {:card "summary_large_image"
+            :creator "@drkaitwhitcomb"}
+  :sitemap "/sitemap-index.xml"
+  :sitemap-url "https://drkaitwhitcomb.com/sitemap-index.xml"
+  :robots {:user-agent "*"
+           :allow "/"}
+  :theme-color "#ffffff"
+  :home-theme-color "#C3CFBD"
+  :ms-tile-color "#da532c"
+  :safari-mask-color "#5bbad5"
+  :manifest "/site.webmanifest"
+  :head-manifest-ref "/assets/favicons/site.webmanifest"
+  :favicons {:ico "/favicon.ico"
+             :apple-touch-icon "/assets/favicons/apple-touch-icon.png"
+             :favicon-16 "/assets/favicons/favicon-16x16.png"
+             :favicon-32 "/assets/favicons/favicon-32x32.png"
+             :favicon-192 "/assets/favicons/favicon-192x192.png"
+             :android-192 "/assets/favicons/android-chrome-192x192.png"
+             :android-512 "/assets/favicons/android-chrome-512x512.png"}}
+
+ :brand
+ {:typography
+  {:primary-font "Avenir"
+   :font-src "/assets/fonts/avenir/font.ttf"
+   :tailwind-config-legacy {:sans ["Graphik" "sans-serif"]
+                            :serif ["Merriweather" "serif"]}
+   :installed-fontsource "@fontsource/manrope"}
+  :palette
+  {:theme-tokens {:primary "#000000"
+                  :secondary "#FFFFFF"
+                  :tertiary "#000000"
+                  :quaternary "#000000"}
+   :ui-tokens {:sage-accent "#C3CFBD"
+               :masonry-surface "#C8C8C8"
+               :surface-light "#ffffff"
+               :surface-dark "#252525"
+               :ink-light "#111111"
+               :ink-dark "#f5f5f5"
+               :scrollbar-active "#b8c0c2"
+               :scrollbar-hover "#62a34b"
+               :safari-mask "#5bbad5"
+               :ms-tile "#da532c"}}
+  :header-logo {:alt "logo"
+                :src "https://static.wixstatic.com/media/254c65_f4b64d6d825546f186dc0a4358ffa178~mv2.png/v1/fill/w_346,h_154,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/Kait%20Whitcomb%20logo-04.png"
+                :url "https://drkaitwhitcomb.com"
+                :local-asset "/assets/icons/logo.png"}}
+
+ :contact
+ {:practice-name "Dr. Kait Whitcomb, LLC"
+  :email "therapy@drkaitwhitcomb.com"
+  :phone "(407) 493-2238"
+  :phone-footer-edn "(407)-493-2238"
+  :fax "(407) 542-1804"
+  :address "870 Clark St. ste #1020 Oviedo, FL 32765"
+  :city "Oviedo"
+  :state "FL"
+  :zip "32765"
+  :visit-modes [:in-office :telehealth]
+  :consultation "Free phone consultation"
+  :fees "$150/Session"}
+
+ :navigation
+ {:header [{:label "Home" :url "/"}
+           {:label "About" :url "/about"}
+           {:label "Services" :url "/services"}
+           {:label "Contact" :url "/contact"}]
+  :navigator [{:label "Home" :url "/"}
+              {:label "About" :url "/about"}
+              {:label "Services" :url "/services"}
+              {:label "Contact" :url "/contact"}]
+  :footer-edn [{:label "Home" :url "/"}
+               {:label "About" :url "/about"}
+               {:label "Services" :url "/services"}
+               {:label "Contact" :url "/contact"}]
+  :footer-json [{:label "Home" :url "/"}
+                {:label "About" :url "/about"}
+                {:label "Services" :url "/services"}
+                {:label "Contact" :url "/contact"}
+                {:label "Resources" :url "/resources"}]}
+
+ :routes
+ {:content-pages
+  [{:key "home"
+    :path "/"
+    :source "source/code/content/pages/home.json"
+    :title "Dr. Kait Whitcomb | Licensed Psychologist"
+    :name "Home"
+    :description "Individual therapy from a licensed psychologist in Oveido, FL."
+    :theme-color "#C3CFBD"
+    :layout "ApplicationLayout"
+    :headline "Office and Telehealth Visits Available"
+    :callout-title "Individual Therapy from a Licensed Psychologist"
+    :callout-content "I work with adult clients to help them find the healing they’re looking for. I’m glad you’re here!"
+    :callout-cta {:label "Learn More" :url "/about"}
+    :images ["/assets/images/nature-wheat-field.jpg"
+             "/assets/images/office-chairs.jpg"
+             "/assets/images/flower-painting.jpg"
+             "/assets/images/kait-profile-picture.jpg"]}
+   {:key "about"
+    :path "/about"
+    :source "source/code/content/pages/about.json"
+    :title "About Me"
+    :layout "ApplicationLayout"
+    :headline "About Dr. Kait Whitcomb"
+    :callout-title "My experience and training"
+    :callout-content "I'm a licensed psychologist practicing in Oviedo, Florida. I earned my PhD in Clinical Psychology in 2017 from Brigham Young University, then completed a postdoctoral residency at a university counseling center. I opened my own practice in 2019. I specialize in treating adults with OCD, PTSD, anxiety, and depression. It is important to me that clients of all identities and from all cultural backgrounds feel safe, accepted, and celebrated in my practice."
+    :images ["/assets/images/kait-looking-over-chair.jpg"]}
+   {:key "services"
+    :path "/services"
+    :source "source/code/content/pages/services.json"
+    :title "Services"
+    :layout "ApplicationLayout"
+    :headline "Individual Therapy Services"
+    :callout-title "My approach"
+    :callout-content "I specialize in treating adults with PTSD, OCD, anxiety, and depression. While every client is different, individual therapy with me often follows a similar pattern. First, we’ll do a free phone consultation to make sure I’m a good fit for you. Then we’ll do a few sessions together, so I can better understand your concerns, history, and goals. After that, we’ll develop a flexible treatment plan using research-supported treatments. This document will help you understand what to expect from our time together, so you can see the steps we’ll take to help you reach your goals."
+    :fees-title "Fees"
+    :fees-value "$150/Session"
+    :images ["/assets/images/nature-plants.jpg"]}
+   {:key "contact"
+    :path "/contact"
+    :source "source/code/content/pages/contact.json"
+    :title "contact"
+    :layout "ApplicationLayout"
+    :headline "Contact Me"
+    :callout-title "870 Clark St. ste #1020 Oviedo, FL 32765"
+    :callout-content "If you think I might be a good fit, I’d love to hear from you. Please call or email me to schedule your free consultation today."
+    :images ["/assets/images/office-map-location.jpg"]}
+   {:key "resources"
+    :path "/resources"
+    :source "source/code/content/pages/resources.json"
+    :title "Resources"
+    :layout "ApplicationLayout"
+    :status :metadata-only
+    :note "Present in footer.json and content/pages/resources.json; data.masonry is currently empty."}]
+  :admin-pages
+  [{:path "/admin"
+    :source "source/code/pages/admin/index.astro"
+    :layout "AdminLayout"
+    :purpose "Clerk-authenticated handoff to cases.desirable.solutions/cases/drkaitwhitcomb"}
+   {:path "/admin/signin"
+    :source "source/code/pages/admin/signin.astro"
+    :layout "AdminLayout"
+    :purpose "Alias rendering /admin"}
+   {:path "/cms"
+    :source "source/code/pages/cms.astro"
+    :layout "AdminLayout"
+    :purpose "Pageel CMS admin route configured in astro.config.mjs"}]
+  :api-endpoints
+  [{:path "/api/configs.json"
+    :method :get
+    :source "source/code/pages/api/configs.json.ts"
+    :returns "Public config values (footer, header, images, metadata, navigator, themes) and Zod field descriptors"}
+   {:path "/api/pages.json"
+    :method :get
+    :source "source/code/pages/api/pages.json.ts"
+    :returns "Aggregated page JSON definitions from source/code/content/pages/*.json"}]}
+
+ :assets
+ {:local-images ["/assets/images/flower-painting.jpg"
+                 "/assets/images/kait-looking-over-chair.jpg"
+                 "/assets/images/kait-profile-picture.jpg"
+                 "/assets/images/nature-plants.jpg"
+                 "/assets/images/nature-wheat-field.jpg"
+                 "/assets/images/office-chairs.jpg"
+                 "/assets/images/office-map-location.jpg"]
+  :legacy-wix-images-config "source/code/confs/images.edn"}
+
+ :cms-content-fields
+ {:bridge-bundle
+  {:path "source/code/content/cms-bundle.json"
+   :publisher "desirablesolutions/cases:code/pages/api/cms/publish.ts"
+   :ui-panel "source/code/components/admin/AdminCmsPanel.astro"
+   :fields [{:key :caseId :type :string :required true :current "DS-2022-0701-KW"}
+            {:key :tenantSlug :type :string :required true :current "drkaitwhitcomb"}
+            {:key :siteName :type :string :label "Site Title" :editable true :current "Dr. Kait Whitcomb | Licensed Psychologist"}
+            {:key :tagline :type :string :label "Practice Tagline" :editable true :current "Evidence-based, compassionate psychological care."}
+            {:key :contactEmail :type :email :label "Contact Email" :editable true :current "therapy@drkaitwhitcomb.com"}
+            {:key :announcement :type :string :label "Availability Banner" :editable true :current "Accepting consultations via isolated client portal."}
+            {:key :memorabilia :type :map :editable false
+             :current {:archivedMonth "July 2022"
+                       :payments [{:id "RCPT-2022-07-01A" :amountUsd 250}
+                                  {:id "RCPT-2022-07-15B" :amountUsd 250}]
+                       :totalUsd 500}}]}
+  :pageel-collections
+  [{:name "pages"
+    :posts-path "source/code/content/pages"
+    :images-path "source/public/images/pages"
+    :image-file-types ".jpg,.jpeg,.png,.webp,.gif,.avif,.svg"
+    :format :json
+    :schema "source/code/schemas/pages.schema.ts"
+    :editable-fields [:metadata.title
+                      :metadata.pageTitle
+                      :metadata.slug
+                      :metadata.name
+                      :metadata.themeColor
+                      :metadata.description
+                      :metadata.icons
+                      :data.masonry.container
+                      :data.masonry.items
+                      :data.masonry.grids]}
+   {:name "resources"
+    :posts-path "source/code/content/resources"
+    :images-path "source/public/images/resources"
+    :image-file-types ".jpg,.jpeg,.png,.webp,.gif,.avif,.svg"
+    :format :mdoc
+    :schema "source/code/content.config.ts"
+    :editable-fields [:title :body]
+    :notes "Contains stub file source/code/content/resources/first.mdoc (placeholder text omitted)."}]
+  :edn-setting-groups
+  [{:id :metadata :path "source/code/confs/metadata.edn" :schema "source/code/schemas/metadata.schema.ts"
+    :fields [:siteName :siteUrl :defaultDescription :locale]}
+   {:id :themes :path "source/code/confs/themes.edn" :schema "source/code/schemas/themes.schema.ts"
+    :fields [:default.font :default.colors.primary :default.colors.secondary :default.colors.tertiary :default.colors.quaternary]}
+   {:id :header :path "source/code/confs/header.edn" :schema "source/code/schemas/header.schema.ts"
+    :fields [:favicon.image.alt :favicon.image.src :favicon.image.url :links]}
+   {:id :footer :path "source/code/confs/footer.edn" :schema "source/code/schemas/footer.schema.ts"
+    :fields [:copyright.copyright :links.links :tag.tag :phoneNumber.phoneNumber :emailAddress.emailAddress]}
+   {:id :navigator :path "source/code/confs/navigator.edn" :schema "source/code/schemas/navigator.schema.ts"
+    :fields [:actions]}
+   {:id :images :path "source/code/confs/images.edn" :schema "source/code/schemas/images.schema.ts"
+    :fields [:map :nature :overlooking :flowers :office :profile :landscape]}
+   {:id :admin :path "source/code/confs/admin.edn" :schema "source/code/schemas/admin.schema.ts"
+    :fields [:enabled :route :cmsUrl :title :contentDir :confsDir :schemasDir]}
+   {:id :vercel :path "source/code/confs/vercel.edn" :schema "source/code/schemas/vercel.schema.ts"
+    :fields [:site :admin]}]}}

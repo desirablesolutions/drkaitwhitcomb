@@ -1,0 +1,34 @@
+;; GitCMS Binding Contract for desirablesolutions/drkaitwhitcomb
+{:tenant-slug "drkaitwhitcomb"
+ :repo "desirablesolutions/drkaitwhitcomb"
+ :branch "main"
+ :content-path "source/code/content"
+ :bridge-content-path "source/code/content/cms-bundle.json"
+ :content-paths {:pages "source/code/content/pages"
+                 :resources "source/code/content/resources"
+                 :cms-bundle "source/code/content/cms-bundle.json"
+                 :confs "source/code/confs"
+                 :schemas "source/code/schemas"
+                 :pageelrc "source/.pageelrc.json"}
+ :schema-id "drkaitwhitcomb/v1"
+ :site-schema "schema/site.edn"
+ :auth {:provider :clerk
+        :methods [:email :password-reset :apple :google]
+        :org-scope "drkaitwhitcomb"}
+ :webhook-events [:push :deployment_status :workflow_run]
+ :cms {:platform "desirablesolutions/cases"
+       :url "https://cases.desirable.solutions"
+       :case-id "DS-2022-0701-KW"
+       :publish-endpoint "/api/cms/publish"
+       :publish-handler "cases/code/pages/api/cms/publish.ts"
+       :handoff-route "/admin"
+       :handoff-alias "/admin/signin"
+       :pageel-admin-route "/cms"
+       :commit-message-template "chore(cms): publish drkaitwhitcomb content via desirablesolutions/cases"}
+ :build {:root-directory "source"
+         :framework :astro
+         :install-command "bun install"
+         :build-command "bun run build"
+         :output-directory "source/dist"
+         :node-version "24.x"
+         :site-url "https://drkaitwhitcomb.com"}}
