@@ -1,12 +1,33 @@
 @Namespace[jobs]
 
+[#job 02 fix:header-mobile-and-aliases
+ [:status ::done]
+ [:goal <::prompt Fix mobile Header container overflow over the banner/logo image, lowercase all component and module directories under source/code/, and standardize internal imports to the @/ alias against source/code/.>]
+ [:targets [header [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/includes/header>]]
+           [code [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/>]]
+           [tests [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/tests>]]]
+@::steps :: [
+    @step[fix:header-mobile [:status ::done]
+                            [:action <::prompt Constrain HeaderFavicon Link and img within responsive header bounds, forward props in Link.tsx, add overflow-hidden/shrink-0/backdrop opacity on HeaderContainer, and switch BaseLayout body to overflow-x-clip for reliable mobile sticky positioning.>]
+                            [:result <::prompt Updated HeaderContainer.astro, HeaderFavicon.astro, Link.tsx, and BaseLayout.astro so the logo image never peeks outside the header container at any viewport width.>]]
+    @step[refactor:lowercase-and-alias [:status ::done]
+                                       [:action <::prompt Lowercase all 13 uppercase module folders under source/code/ and rewrite internal imports to @/ aliasing.>]
+                                       [:result <::prompt Renamed components/admin|image|link|masonry|svg/{arrowsvg,brandingsvg,faxsvg,phonesvg} and includes/footer|head|header|navigator; rewrote 113 internal imports across source/code, source/tests, and source/scripts to @/.>]]
+    @step:finally[verify [:status ::done]
+                         [:action <::prompt Run love check, astro build, astro check, and bun test to verify clean output.>]
+                         [:result <::prompt Built 8 static pages (bun run build), passed 10/10 unit tests (bun test), passed love check on all 4 .love specs with 0 errors, verified zero new diagnostics in astro check (26 pre-existing errors noted).>]]
+]]
+
+[#job 01 apply:pwa
+ [:status ::todo]
+ [:intent <::prompt JOB to convert astro website into Desirable Solutions compliant PWA optimized for all platforms.>]]
+
 [#job 00
  [:status ::done]
  [:goal <::prompt UPGRADE website deps and topology according to our patterns and setup for serverless admin-cms connection to schema.>]
  [:targets  [code [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/>]]
-            [spec [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/spec>]]
-            [tests [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/tests>]]
-            [admin [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/admin>]]]
+            [spec [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/spec>]]
+            [tests [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/tests>]]]
 @::steps :: [
     @step[implement:admin [:status ::done]
                           [:action <::prompt INSTALL the admin/ module into our app as a route to the application which runs from its own url.>]

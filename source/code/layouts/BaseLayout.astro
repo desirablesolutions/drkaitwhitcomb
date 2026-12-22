@@ -1,5 +1,5 @@
 ---
-import Head from "@/includes/Head/Head.astro";
+import Head from "@/includes/head/Head.astro";
 import Analytics from "@vercel/analytics/astro";
 import "@/styles/global.css";
 import { fade } from "astro:transitions";
@@ -17,7 +17,7 @@ const { title, description, noIndex = false } = Astro.props;
   <Head title={title} description={description} noIndex={noIndex} />
   <body
     transition:animate={fade({ duration: 1111 })}
-    class="min-h-screen bg-white dark:bg-[#252525] text-black dark:text-white overflow-x-hidden overflow-y-auto transition-colors duration-200"
+    class="min-h-screen bg-white dark:bg-[#252525] text-black dark:text-white overflow-x-clip overflow-y-auto transition-colors duration-200"
   >
     <slot />
     <Analytics />

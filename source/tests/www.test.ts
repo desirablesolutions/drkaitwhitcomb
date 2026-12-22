@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { parseEdn, stringifyEdn } from "../code/utils/edn";
-import { validateConfig, type SettingGroupId } from "../code/schemas";
+import { parseEdn, stringifyEdn } from "@/utils/edn";
+import { validateConfig, type SettingGroupId } from "@/schemas";
 
 const confsDir = resolve(import.meta.dir, "../code/confs");
 

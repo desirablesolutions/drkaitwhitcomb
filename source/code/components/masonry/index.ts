@@ -1,0 +1,1 @@
+export { default } from "@/components/masonry/Masonry.tsx"

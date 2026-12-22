@@ -1,1 +1,1 @@
-export { getAdminConfig, getAdminManifest } from "./config";
+export { getAdminConfig, getAdminManifest } from "@/admin/config";

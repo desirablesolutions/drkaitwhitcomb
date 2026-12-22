@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { SettingGroupDescriptor } from "./common.schema";
+import type { SettingGroupDescriptor } from "@/schemas/common.schema";
 
 export const ImagesConfigSchema = z.record(z.string(), z.string().min(1));
 

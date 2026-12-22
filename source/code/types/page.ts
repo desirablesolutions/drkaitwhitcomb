@@ -1,4 +1,4 @@
-import type { MasonryData } from "./masonry";
+import type { MasonryData } from "@/types/masonry";
 import type { PageMetadata } from "@/schemas";
 
 export type { PageMetadata, PageEntry } from "@/schemas";

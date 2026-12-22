@@ -1,23 +1,23 @@
-import { adminGroupDescriptor, AdminConfigSchema } from "./admin.schema";
-import { footerGroupDescriptor, FooterConfigSchema } from "./footer.schema";
-import { headerGroupDescriptor, HeaderConfigSchema } from "./header.schema";
-import { imagesGroupDescriptor, ImagesConfigSchema } from "./images.schema";
-import { metadataGroupDescriptor, MetadataConfigSchema } from "./metadata.schema";
-import { navigatorGroupDescriptor, NavigatorConfigSchema } from "./navigator.schema";
-import { themesGroupDescriptor, ThemesConfigSchema } from "./themes.schema";
-import { vercelGroupDescriptor, VercelConfigSchema } from "./vercel.schema";
-import type { SettingGroupDescriptor } from "./common.schema";
+import { adminGroupDescriptor, AdminConfigSchema } from "@/schemas/admin.schema";
+import { footerGroupDescriptor, FooterConfigSchema } from "@/schemas/footer.schema";
+import { headerGroupDescriptor, HeaderConfigSchema } from "@/schemas/header.schema";
+import { imagesGroupDescriptor, ImagesConfigSchema } from "@/schemas/images.schema";
+import { metadataGroupDescriptor, MetadataConfigSchema } from "@/schemas/metadata.schema";
+import { navigatorGroupDescriptor, NavigatorConfigSchema } from "@/schemas/navigator.schema";
+import { themesGroupDescriptor, ThemesConfigSchema } from "@/schemas/themes.schema";
+import { vercelGroupDescriptor, VercelConfigSchema } from "@/schemas/vercel.schema";
+import type { SettingGroupDescriptor } from "@/schemas/common.schema";
 
-export * from "./common.schema";
-export * from "./admin.schema";
-export * from "./footer.schema";
-export * from "./header.schema";
-export * from "./images.schema";
-export * from "./metadata.schema";
-export * from "./navigator.schema";
-export * from "./themes.schema";
-export * from "./vercel.schema";
-export * from "./pages.schema";
+export * from "@/schemas/common.schema";
+export * from "@/schemas/admin.schema";
+export * from "@/schemas/footer.schema";
+export * from "@/schemas/header.schema";
+export * from "@/schemas/images.schema";
+export * from "@/schemas/metadata.schema";
+export * from "@/schemas/navigator.schema";
+export * from "@/schemas/themes.schema";
+export * from "@/schemas/vercel.schema";
+export * from "@/schemas/pages.schema";
 
 export const configSchemas = {
   admin: AdminConfigSchema,

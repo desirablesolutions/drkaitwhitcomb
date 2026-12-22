@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { parseEdn, stringifyEdn } from "../code/utils/edn";
-import { validateConfig } from "../code/schemas";
+import { parseEdn, stringifyEdn } from "@/utils/edn";
+import { validateConfig } from "@/schemas";
 
 const repoRoot = resolve(import.meta.dir, "../..");
 const vercelEdnPath = resolve(repoRoot, "source/code/confs/vercel.edn");

@@ -1,0 +1,11 @@
+---
+import FooterCopyField from "@/includes/footer/FooterCopyField.astro";
+
+export interface Props {
+  emailAddress: string;
+}
+
+const { emailAddress } = Astro.props;
+---
+
+<FooterCopyField value={emailAddress} label="email" />

@@ -1,0 +1,36 @@
+---
+import FooterContainer from "@/includes/footer/FooterContainer.astro";
+import FooterCopyright from "@/includes/footer/FooterCopyright.astro";
+import FooterAgencyTag from "@/includes/footer/FooterAgencyTag.astro";
+import FooterPhoneNumber from "@/includes/footer/FooterPhoneNumber.astro";
+import FooterEmailAddress from "@/includes/footer/FooterEmailAddress.astro";
+import FooterLinks from "@/includes/footer/FooterLinks.astro";
+
+import type { Props as FooterCopyrightProps } from "@/includes/footer/FooterCopyright.astro";
+import type { Props as FooterAgencyTagProps } from "@/includes/footer/FooterAgencyTag.astro";
+import type { Props as FooterPhoneNumberProps } from "@/includes/footer/FooterPhoneNumber.astro";
+import type { Props as FooterEmailAddressProps } from "@/includes/footer/FooterEmailAddress.astro";
+import type { Props as FooterLinksProps } from "@/includes/footer/FooterLinks.astro";
+
+export interface Props {
+  copyright?: FooterCopyrightProps;
+  tag?: FooterAgencyTagProps;
+  phoneNumber?: FooterPhoneNumberProps;
+  emailAddress?: FooterEmailAddressProps;
+  links?: FooterLinksProps;
+}
+
+const { copyright, tag, phoneNumber, emailAddress, links } = Astro.props;
+---
+
+<FooterContainer>
+  {(copyright || tag) && (
+    <div class="inline-flex items-center gap-2 relative z-50 shrink-0">
+      {tag && <FooterAgencyTag {...tag} />}
+      {copyright && <FooterCopyright {...copyright} />}
+    </div>
+  )}
+  {phoneNumber && <FooterPhoneNumber {...phoneNumber} />}
+  {emailAddress && <FooterEmailAddress {...emailAddress} />}
+  {links && <FooterLinks {...links} />}
+</FooterContainer>

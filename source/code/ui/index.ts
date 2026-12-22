@@ -1,3 +1,3 @@
-export * from "./atoms";
-export * from "./molecules";
-export * from "./organisms";
+export * from "@/ui/atoms";
+export * from "@/ui/molecules";
+export * from "@/ui/organisms";

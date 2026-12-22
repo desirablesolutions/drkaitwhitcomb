@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LinkSchema, ImageRefSchema, type SettingGroupDescriptor } from "./common.schema";
+import { LinkSchema, ImageRefSchema, type SettingGroupDescriptor } from "@/schemas/common.schema";
 
 export const HeaderConfigSchema = z.object({
   favicon: z.object({

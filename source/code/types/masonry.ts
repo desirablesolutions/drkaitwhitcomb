@@ -1,4 +1,4 @@
-import type { LinkProps } from "./common";
+import type { LinkProps } from "@/types/common";
 
 export type MasonryContainerProps = {
   columns?: number;

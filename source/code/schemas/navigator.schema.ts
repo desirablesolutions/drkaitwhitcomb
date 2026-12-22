@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LinkSchema, type SettingGroupDescriptor } from "./common.schema";
+import { LinkSchema, type SettingGroupDescriptor } from "@/schemas/common.schema";
 
 export const NavigatorConfigSchema = z.object({
   actions: z.array(LinkSchema),

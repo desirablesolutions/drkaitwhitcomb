@@ -1,0 +1,11 @@
+---
+import FooterCopyField from "@/includes/footer/FooterCopyField.astro";
+
+export interface Props {
+  phoneNumber: string;
+}
+
+const { phoneNumber } = Astro.props;
+---
+
+<FooterCopyField value={phoneNumber} label="phone" />

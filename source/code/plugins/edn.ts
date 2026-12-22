@@ -1,5 +1,5 @@
 import type { Plugin } from "vite";
-import { parseEdn } from "../utils/edn.ts";
+import { parseEdn } from "@/utils/edn.ts";
 
 /**
  * Vite plugin that transforms `.edn` files into ES modules exporting parsed JSON data.

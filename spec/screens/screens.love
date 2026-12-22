@@ -1,0 +1,72 @@
+@Namespace[screens:screens
+          [:requires [layouts [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/spec/layouts/layouts.love>]]]]
+
+[#job 00 refactor:website
+  [:intent <::prompt Compose /admin as a calm, theme-aware first-party Clerk handoff to cases.desirable.solutions/cases/drkaitwhitcomb with zero client DNS dependency.>]]
+
+@::contract :: [
+  :assertions [
+    :first_party_clerk_handoff <::prompt /admin navigates top-level to cases.desirable.solutions/cases/drkaitwhitcomb so Clerk cookies and Google OAuth work across every browser without client DNS.>
+    :no_demo_auth <::prompt /admin ships zero demo passwords, fake OAuth flows, or cross-origin iframes.>
+    :component_composition <::prompt /admin imports AdminHeader, AdminAuthPanel, and AdminFooter.>
+    :theme_parity <::prompt /admin syncs localStorage key theme with Head.astro across light (#ffffff) and dark (#252525).>
+    :footer_inline_indicator <::prompt Footer agency tag sits inline to the left of copyright with viewport-clamped liquid-glass dropdown.>
+    :navigator_center_right <::prompt Floating Navigator defaults to center-right with 4em edge margin and does not render until positioned.>
+    :header_mobile_containment <::prompt HeaderContainer clips overflow with frosted theme-matched backdrop and HeaderFavicon constrains Link and img inside responsive height bounds so the logo never peeks past the header on mobile.>
+    :lowercase_module_dirs <::prompt All component and include module directories under source/code/ use lowercase names.>
+    :code_alias_imports <::prompt All internal imports resolving inside source/code/ use the @/ path alias.>
+  ]
+  :creations [
+    :admin_header <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/admin/AdminHeader.astro>
+    :admin_auth_panel <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/admin/AdminAuthPanel.astro>
+    :admin_footer <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/admin/AdminFooter.astro>
+  ]
+  :selections [
+    :handoff_url <::url https://cases.desirable.solutions/cases/drkaitwhitcomb>
+    :agency_url <::url https://desirable.solutions>
+    :avatar_asset <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/public/assets/favicons/android-chrome-192x192.png>
+  ]
+  :invariants [
+    :static_output <::prompt drkaitwhitcomb/source builds cleanly as Astro static output.>
+    :isolated_secrets <::prompt No secret keys ever enter client bundles.>
+    :balanced_spec <::prompt All .love spec files pass love check with zero errors.>
+  ]
+]
+
+[#screen authentication
+  [:address <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/pages/admin/index.astro>]]
+@::view:layout :: [
+  :layout :layouts:admin
+]
+
+@::view:components :: [
+  :header [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/admin/AdminHeader.astro>]
+  :auth [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/admin/AdminAuthPanel.astro>]
+  :footer [:source <::path /home/arepo/Documents/SOFTWARE/DRKAITWHITCOMB/drkaitwhitcomb/source/code/components/admin/AdminFooter.astro>]
+]
+
+@::controller:hooks :: [
+  gateway:health []
+  theme:sync []
+]
+
+@::model:slots :: [:header :auth :footer]
+
+@::view :: [
+  :header [
+    :avatar
+    :title <::text Dr. Kait Whitcomb, LLC>
+    :subtitle <::text Your Admin Signin>
+    :description <::text drkaitwhitcomb.com>
+    :status <::pattern secured|maintenance|offline>
+    :theme:toggle
+  ]
+  :auth [
+    :title <::text Sign-in>
+    :action <::url https://cases.desirable.solutions/cases/drkaitwhitcomb>
+  ]
+  :footer [
+    :back_link <::text drkaitwhitcomb.com>
+    :brand_indicator [:light :dark]
+  ]
+]

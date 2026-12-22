@@ -1,0 +1,17 @@
+---
+import HeaderContainer from "@/includes/header/HeaderContainer.astro";
+import Favicon from "@/includes/header/HeaderFavicon.astro";
+import Links from "@/includes/header/HeaderLinks.astro";
+
+export interface Props {
+  favicon?: any;
+  links?: any[];
+}
+
+const { favicon, links } = Astro.props;
+---
+
+<HeaderContainer>
+  <Favicon favicon={favicon} />
+  <Links links={links} />
+</HeaderContainer>
