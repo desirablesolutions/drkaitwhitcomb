@@ -6,7 +6,9 @@
   <img src="./source/public/assets/icons/logo.png" alt="Dr. Kait Whitcomb, LLC Logo" width="220" />
 </p>
 
-# Dr. Kait Whitcomb, LLC
+<h1 align="center">
+ Dr. Kait Whitcomb, LLC
+ </h1>
 
 **Static-first clinical practice website and secured content gateway, crafted by [Desirable Solutions](https://desirable.solutions).**
 
@@ -14,7 +16,7 @@ Built for calm speed, enduring maintainability, and zero-trust separation betwee
 
 ---
 
-## Architecture Overview
+## Architecture
 
 | Layer | Technology | Responsibility |
 | :--- | :--- | :--- |
@@ -46,28 +48,21 @@ Built for calm speed, enduring maintainability, and zero-trust separation betwee
     └── tests/             # Bun test suite
 ```
 
-## Recent Architecture Updates
+## Updates
 
 - **Mobile Header Containment:** Constrained `HeaderFavicon.astro` (`h-28 sm:h-32 lg:h-36 px-4 py-2 overflow-hidden max-w-full`), forwarded `className` and anchor props in `Link.tsx`, added `overflow-hidden shrink-0 max-w-full` and `bg-white/80 dark:bg-[#252525]/80` on `HeaderContainer.astro`, and switched `BaseLayout.astro` `<body>` to `overflow-x-clip` so `position: sticky` behaves reliably on mobile.
 - **Lowercase Module Folders:** Renamed all 13 uppercase directories under `source/code/` (`components/admin|image|link|masonry|svg/{arrowsvg,brandingsvg,faxsvg,phonesvg}` and `includes/footer|head|header|navigator`).
 - **`@/` Alias Strategy:** Standardized all internal imports across `source/code/`, `source/tests/`, and `source/scripts/` to lowercase `@/` paths resolving against `source/code/`. (Only the two `../../../package.json` imports referencing `source/package.json` remain relative.)
 
-## Security Model
+## Security 
 
 - **No demo credentials:** Administrative routes require real Clerk authentication (`PUBLIC_CLERK_PUBLISHABLE_KEY`).
 - **Session-timed publishing:** Content updates send short-lived Clerk session JWTs over HTTPS to `cases.desirable.solutions/api/cms/publish`, where tenant identity is verified server-side.
 - **Static public surface:** All private keys (`CLERK_SECRET_KEY`, `GITHUB_TOKEN`, database credentials) live strictly on the Cases gateway server and never enter client bundles.
 
-## Environment Variables
 
-Configure these in your deployment platform for the public site (`source/`):
 
-| Variable | Required | Purpose |
-| :--- | :---: | :--- |
-| `PUBLIC_PAGEEL_CMS_URL` | Optional | CMS gateway base URL (defaults to `https://cases.desirable.solutions`) |
-| `PUBLIC_CLERK_PUBLISHABLE_KEY` | For inline `/admin` auth | Clerk publishable key enabling OAuth & credential sign-in directly on `/admin` |
-
-## Local Development & Verification
+## Development
 
 ```bash
 # Install & run local dev server
