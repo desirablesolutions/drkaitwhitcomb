@@ -5,9 +5,9 @@
                  {:name "Services" :url "/services"}
                  {:name "Contact" :url "/contact"}]}
  :tag {:tag {:image {:src "/assets/icons/desirablesolutions/desirablesolutions.dark.png"
-                     :url "https://desirable.solutions"}
+                     :url "https://desirablesolutions.online"}
              :learnMoreText "Learn more"
-             :url "https://desirable.solutions"
+             :url "https://desirablesolutions.online"
              :version "2.2.0"}}
  :phoneNumber {:phoneNumber "(407)-493-2238"}
  :emailAddress {:emailAddress "therapy@drkaitwhitcomb.com"}}

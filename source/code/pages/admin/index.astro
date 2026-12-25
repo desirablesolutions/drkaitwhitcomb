@@ -15,7 +15,7 @@ const cmsUrl = (
   import.meta.env.PUBLIC_PAGEEL_CMS_URL ||
   (typeof process !== "undefined" ? process.env.PUBLIC_PAGEEL_CMS_URL : "") ||
   admin.cmsUrl ||
-  "https://cases.desirable.solutions"
+  "https://cases.desirablesolutions.online"
 ).replace(/\/+$/, "");
 
 const targetUrl = `${cmsUrl}/auth?redirect=${encodeURIComponent(`/cases/${bundle.tenantSlug}`)}`;

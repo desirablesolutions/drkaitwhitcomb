@@ -14,7 +14,7 @@ export interface Props {
 }
 
 const { tag } = Astro.props;
-const targetUrl = tag?.url || tag?.image?.url || "https://desirable.solutions";
+const targetUrl = tag?.url || tag?.image?.url || "https://desirablesolutions.online";
 const learnMoreText = tag?.learnMoreText || "Learn more";
 const buildVersion = tag?.version || pkg.version;
 ---
@@ -80,8 +80,8 @@ const buildVersion = tag?.version || pkg.version;
     </a>
     <div class="relative z-10 h-px w-full bg-black/10 dark:bg-white/12 my-1" aria-hidden="true"></div>
     <div class="relative z-10 flex items-center justify-between text-[10px] tracking-wide text-neutral-500 dark:text-neutral-400">
-      <span>Build</span>
-      <span>v{buildVersion}</span>
+      <span>MACH</span>
+      <span>-{buildVersion}</span>
     </div>
   </div>
 </span>

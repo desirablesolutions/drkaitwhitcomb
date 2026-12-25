@@ -2,7 +2,7 @@
 {
   :enabled true
   :route "/admin"
-  :cmsUrl "https://cases.desirable.solutions"
+  :cmsUrl "https://cases.desirablesolutions.online"
   :title "Admin"
   :contentDir "code/content"
   :confsDir "code/confs"

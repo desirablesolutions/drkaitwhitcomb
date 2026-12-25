@@ -6,7 +6,7 @@
         :outputDirectory "dist"
         :nodeVersion "24.x"}
  :admin {:rootDirectory "admin"
-         :url "https://cases.desirable.solutions"
+         :url "https://cases.desirablesolutions.online"
          :framework "astro"
          :installCommand "npm install"
          :buildCommand "npm run build"

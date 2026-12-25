@@ -18,10 +18,10 @@
   :output-dir "source/dist"
   :build-command "bun run build"
   :install-command "bun install"
-  :cms-url "https://cases.desirable.solutions"
+  :cms-url "https://cases.desirablesolutions.online"
   :case-id "DS-2022-0701-KW"
   :agency {:name "Desirable Solutions"
-           :url "https://desirable.solutions"
+           :url "https://desirablesolutions.online"
            :badge-src "/assets/icons/desirablesolutions/desirablesolutions.dark.png"}}
 
  :seo
@@ -171,7 +171,7 @@
   [{:path "/admin"
     :source "source/code/pages/admin/index.astro"
     :layout "AdminLayout"
-    :purpose "Clerk-authenticated handoff to cases.desirable.solutions/cases/drkaitwhitcomb"}
+    :purpose "Clerk-authenticated handoff to cases.desirablesolutions.online/cases/drkaitwhitcomb"}
    {:path "/admin/signin"
     :source "source/code/pages/admin/signin.astro"
     :layout "AdminLayout"

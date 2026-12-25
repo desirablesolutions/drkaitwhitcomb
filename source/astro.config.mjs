@@ -17,7 +17,7 @@ export default defineConfig({
     sitemap(),
     icon(),
     pageelCms({
-      cmsUrl: process.env.PUBLIC_PAGEEL_CMS_URL || "https://cases.desirable.solutions",
+      cmsUrl: process.env.PUBLIC_PAGEEL_CMS_URL || "https://cases.desirablesolutions.online",
       adminRoute: "/cms",
       autoConfig: true,
       contentDir: "code/content",

@@ -1,4 +1,6 @@
 ---
+import authConf from "@/confs/auth.edn";
+
 export interface Props {
   caseId: string;
   tenantSlug: string;
@@ -57,7 +59,7 @@ const {
         rel="noopener noreferrer"
         class="underline"
       >
-        cases.desirable.solutions
+        {authConf.panel.cmsHost}
       </a>.
     </p>
   </div>

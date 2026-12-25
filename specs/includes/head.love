@@ -1,0 +1,18 @@
+@Namespace[specs:include:head
+          [:exports [head]]]
+
+
+[#include head
+  [:version <::semver 0.0.1>]
+  [:visible ::false]
+  [:intent <::info >]]
+
+@::model:props :: [
+
+]
+
+@::model:schema :: [
+
+]
+
+@::model :: [#[head:model:schema] #[head:model:props]]

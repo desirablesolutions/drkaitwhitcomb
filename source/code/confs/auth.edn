@@ -16,13 +16,13 @@
           :ctaArrow "→"
           :themeToggleLabel "Toggle light or dark theme"
           :themeToggleTitle "Toggle theme"
-          :footerNote "Authentication is powered by {authHost} and runs first-party on {cmsHost} for {tenantSlug} — supporting Google OAuth, Apple, email & password, and MFA across all browsers."
-          :authHost "system.desirable.solutions"
-          :cmsHost "cases.desirable.solutions"}
+          :footerNote "Powered by {cmsHost} · Supports Google, Apple, email, and MFA."
+          :authHost "system.desirablesolutions.online"
+          :cmsHost "cases.desirablesolutions.online"}
   :footer {:backLabel "← Back to drkaitwhitcomb.com"
            :backUrl "/"
            :agencyName "Desirable Solutions"
-           :agencyUrl "https://desirable.solutions"
+           :agencyUrl "https://desirablesolutions.online"
            :agencyPrefix "Secured by"
            :iconLight "/assets/icons/desirablesolutions/desirablesolutions.dark.png"
            :iconDark "/assets/icons/desirablesolutions/desirablesolutions.png"}

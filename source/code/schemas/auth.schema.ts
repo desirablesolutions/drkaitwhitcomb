@@ -26,8 +26,8 @@ export const AuthConfigSchema = z.object({
     themeToggleLabel: z.string().default("Toggle light or dark theme"),
     themeToggleTitle: z.string().default("Toggle theme"),
     footerNote: z.string().min(1),
-    authHost: z.string().default("system.desirable.solutions"),
-    cmsHost: z.string().default("cases.desirable.solutions"),
+    authHost: z.string().default("system.desirablesolutions.online"),
+    cmsHost: z.string().default("cases.desirablesolutions.online"),
   }),
   footer: z.object({
     backLabel: z.string().min(1),

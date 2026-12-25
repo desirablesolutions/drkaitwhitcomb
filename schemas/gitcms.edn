@@ -17,7 +17,7 @@
         :org-scope "drkaitwhitcomb"}
  :webhook-events [:push :deployment_status :workflow_run]
  :cms {:platform "desirablesolutions/cases"
-       :url "https://cases.desirable.solutions"
+       :url "https://cases.desirablesolutions.online"
        :case-id "DS-2022-0701-KW"
        :publish-endpoint "/api/cms/publish"
        :publish-handler "cases/code/pages/api/cms/publish.ts"
